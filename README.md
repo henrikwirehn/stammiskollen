@@ -1,2 +1,5 @@
-# stammiskollen
-Stammiskollen Söderhallarna – rabatter runt Söderhallarna för Kamratföreningen
+# Stammiskollen Söderhallarna
+
+Rabatter runt Söderhallarna för Kamratföreningen, Rambolls personalklubb i Stockholm.
+
+Sidan: https://henrikwirehn.github.io/stammiskollen/

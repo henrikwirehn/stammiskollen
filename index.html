@@ -1,0 +1,789 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>Stammiskollen Söderhallarna</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:wght@700;800;900&family=Nunito+Sans:opsz,wght@6..12,400;6..12,600;6..12,700&display=swap">
+<style>
+/* Layout: navy band with thesis + proximity rings, sticky filter rail, place cards, vote, numbers, asked-list, footer.
+   Palette and type follow Ramboll's profile (cerulean on navy, Nunito). */
+:root{
+  --navy:#05326E; --blue:#00A0DC; --sky:#9BDAF3; --ink:#1F3240;
+  --bg:#F7FAFC; --surface:#FFFFFF; --mist:#E9F2F8; --line:#D3E1EB; --muted:#56697A;
+  --band:#05326E; --band-fg:#FFFFFF; --band-muted:#B9D6EA;
+  --good:#167A4D; --good-bg:#E3F4EB; --wait:#8A5A00; --wait-bg:#FBF0D9; --none:#6B7C8A; --none-bg:#EEF2F5;
+  --star:#E0A100;
+  --c-bar:#E39A00; --c-mat:#00A0DC; --c-gym:#1E9E6A; --c-butik:#D2508C;
+  --f-display:"Nunito", "Nunito Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --f-body:"Nunito Sans", "Nunito", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --r:14px;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --navy:#9BDAF3; --blue:#3CB9EC; --sky:#1C4A72; --ink:#E5EEF6;
+  --bg:#06162B; --surface:#0C2240; --mist:#10294A; --line:#1F3D63; --muted:#9DB3C6;
+  --band:#031127; --band-fg:#FFFFFF; --band-muted:#93B6D2;
+  --good:#5ED39A; --good-bg:#0F3A2B; --wait:#F2C46B; --wait-bg:#3A2D10; --none:#9DB3C6; --none-bg:#15304F;
+  --star:#F5C443; --c-bar:#F2B233; --c-mat:#3CB9EC; --c-gym:#45C98E; --c-butik:#EE7FB0; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --navy:#9BDAF3; --blue:#3CB9EC; --sky:#1C4A72; --ink:#E5EEF6;
+  --bg:#06162B; --surface:#0C2240; --mist:#10294A; --line:#1F3D63; --muted:#9DB3C6;
+  --band:#031127; --band-fg:#FFFFFF; --band-muted:#93B6D2;
+  --good:#5ED39A; --good-bg:#0F3A2B; --wait:#F2C46B; --wait-bg:#3A2D10; --none:#9DB3C6; --none-bg:#15304F;
+  --star:#F5C443; --c-bar:#F2B233; --c-mat:#3CB9EC; --c-gym:#45C98E; --c-butik:#EE7FB0; color-scheme:dark}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion: reduce){html{scroll-behavior:auto}*{transition:none!important;animation:none!important}}
+body{background:var(--bg);color:var(--ink);font-family:var(--f-body);font-size:16px;line-height:1.55;-webkit-font-smoothing:antialiased}
+a{color:inherit}
+.wrap{max-width:1160px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+h1,h2,h3{font-family:var(--f-display);text-wrap:balance;margin:0;line-height:1.1}
+.eyebrow{font-family:var(--f-display);font-weight:800;font-size:12px;letter-spacing:.14em;text-transform:uppercase}
+.num{font-variant-numeric:tabular-nums}
+:focus-visible{outline:3px solid var(--blue);outline-offset:2px;border-radius:6px}
+
+/* Band */
+.band{background:var(--band);color:var(--band-fg);padding-block:40px 44px;position:relative;overflow:hidden}
+.band .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:36px;align-items:center;position:relative;z-index:1}
+.bubbles{display:none}
+.bubbles i{position:absolute;bottom:-20px;border-radius:50%;background:#F2B233;opacity:.18;animation:rise linear infinite}
+@keyframes rise{to{transform:translateY(-560px);opacity:0}}
+.band .eyebrow{color:var(--sky)}
+:root[data-theme="dark"] .band .eyebrow{color:#9BDAF3}
+.band h1{font-size:clamp(42px,7.4vw,84px);font-weight:900;letter-spacing:-.025em;margin-top:10px;line-height:.95}
+.band h1 span{display:block;font-size:.42em;letter-spacing:.01em;color:#45C98E;margin-top:8px}
+.lead{font-size:clamp(17px,2vw,20px);color:var(--band-muted);max-width:34em;margin-top:16px}
+.lead strong{color:var(--band-fg)}
+.stats{display:flex;flex-wrap:wrap;gap:12px 28px;margin-top:26px}
+.stat b{display:block;font-family:var(--f-display);font-weight:900;font-size:36px;line-height:1;color:#FFFFFF}
+.stat span{font-size:13px;color:var(--band-muted)}
+.ctas{display:flex;flex-wrap:wrap;gap:10px;margin-top:28px}
+.btn{display:inline-flex;align-items:center;gap:8px;font-family:var(--f-display);font-weight:800;font-size:15px;padding:12px 18px;border-radius:999px;text-decoration:none;border:2px solid transparent;cursor:pointer;background:none;color:inherit}
+.btn-primary{background:#00A0DC;color:#FFFFFF}
+.btn-primary:hover{background:#0B8CC2}
+.btn-ghost{border-color:rgba(255,255,255,.45);color:#FFFFFF}
+.btn-ghost:hover{border-color:#FFFFFF}
+.btn-line{border-color:var(--line);background:var(--surface);color:var(--ink)}
+.btn-line:hover{border-color:var(--blue)}
+.radar{width:100%;max-width:540px;justify-self:center}
+.radar svg{width:100%;height:auto;display:block}
+.radar-box{position:relative}
+.zoom-btn svg{width:20px !important;height:20px !important;display:inline-block !important}
+.zoom-btn{position:absolute;right:0;top:0;display:inline-flex;align-items:center;gap:6px;padding:8px 12px;border-radius:999px;border:1px solid rgba(155,218,243,.45);background:rgba(3,17,39,.55);color:#FFFFFF;font:800 13px/1 var(--f-display);cursor:pointer;backdrop-filter:blur(4px)}
+.zoom-btn:hover,.zoom-btn:focus-visible{background:#00A0DC;border-color:#00A0DC}
+.radar-modal{position:fixed;inset:0;z-index:100;background:#031127;display:flex;align-items:center;justify-content:center;padding:max(12px, env(safe-area-inset-top, 0px)) max(16px, env(safe-area-inset-right, 0px)) max(12px, env(safe-area-inset-bottom, 0px)) max(16px, env(safe-area-inset-left, 0px))}
+.radar-modal[hidden]{display:none}
+.rm-inner{width:min(100%, calc(100vh - 150px), 900px);min-width:min(100%, 320px);color:#FFFFFF}
+.rm-head{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:8px;font-family:var(--f-display);font-size:17px}
+.rm-close{border:1px solid rgba(155,218,243,.5);background:none;color:#FFFFFF;border-radius:999px;padding:8px 14px;font:800 14px/1 var(--f-display);cursor:pointer}
+.rm-close:hover,.rm-close:focus-visible{background:#00A0DC;border-color:#00A0DC}
+#radarFull{width:100%;height:auto;display:block}
+.rm-cap{font-size:13px;color:#B9D6EA;margin:8px 0 0;text-align:center}
+
+.radar figcaption{font-size:12.5px;color:var(--band-muted);margin-top:8px;display:flex;flex-wrap:wrap;gap:6px 14px;justify-content:center}
+.radar figcaption span{display:inline-flex;align-items:center;gap:6px}
+.sw{width:11px;height:11px;border-radius:50%;display:inline-block}
+
+/* Toolbar */
+.rail{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--bg)}
+.rail .wrap{display:flex;flex-wrap:wrap;gap:10px 14px;align-items:center;padding-block:12px}
+.chips{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;flex:1 1 360px;min-width:0}
+.chips::-webkit-scrollbar{display:none}
+.chip{flex:none;font:700 14px var(--f-body);padding:8px 14px;border-radius:999px;border:1.5px solid var(--line);background:var(--surface);color:var(--ink);cursor:pointer;white-space:nowrap}
+.chip[aria-pressed="true"]{background:var(--navy);border-color:var(--navy);color:var(--bg)}
+.chip .c{opacity:.7;font-weight:600;margin-left:4px}
+.tools{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.tools label{font-size:14px;display:flex;align-items:center;gap:6px;cursor:pointer}
+.tools select,.tools input[type=search]{font:600 14px var(--f-body);padding:8px 10px;border-radius:10px;border:1.5px solid var(--line);background:var(--surface);color:var(--ink)}
+.tools input[type=search]{width:150px}
+
+/* Sections */
+section{padding-block:44px}
+.sec-head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:12px;margin-bottom:22px}
+.sec-head h2{font-size:clamp(26px,3.6vw,36px);font-weight:900;color:var(--navy)}
+.sec-head p{margin:6px 0 0;color:var(--muted);max-width:44em}
+.random{display:inline-flex}
+
+/* Cards */
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(310px,1fr));gap:18px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);overflow:hidden;display:flex;flex-direction:column;min-width:0;transition:box-shadow .2s, transform .2s}
+.card:target,.card.flash{box-shadow:0 0 0 3px var(--blue)}
+.art{position:relative;height:132px;background:var(--mist);display:flex;align-items:flex-end;justify-content:space-between;padding:14px}
+.art svg.motif{position:absolute;right:10px;top:8px;width:120px;height:120px;color:var(--kat,var(--blue));opacity:.95}
+.card{--kat:var(--c-mat)} .card.k-bar{--kat:var(--c-bar)} .card.k-gym{--kat:var(--c-gym)} .card.k-butik{--kat:var(--c-butik)}
+.art::after{content:"";position:absolute;left:0;right:0;top:0;height:4px;background:var(--kat)}
+.kat{font-size:12px;font-weight:700;color:var(--kat)}
+.art .pattern{position:absolute;inset:0;opacity:.5}
+.badge{position:relative;font-family:var(--f-display);font-weight:900;font-size:26px;line-height:1;background:var(--navy);color:var(--bg);padding:10px 14px;border-radius:12px;max-width:62%}
+.badge.small{font-size:17px}
+.badge.wait{background:var(--wait-bg);color:var(--wait)}
+.body{padding:16px 18px 18px;display:flex;flex-direction:column;gap:12px;flex:1}
+.title-row{display:flex;justify-content:space-between;gap:10px;align-items:start}
+.title-row h3{font-size:21px;font-weight:900}
+.pill{flex:none;font-size:12px;font-weight:700;padding:4px 10px;border-radius:999px;white-space:nowrap}
+.pill.ja{background:var(--good-bg);color:var(--good)}
+.pill.aterkommer{background:var(--wait-bg);color:var(--wait)}
+.pill.vantar{background:var(--none-bg);color:var(--none)}
+.meta{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:14px;color:var(--muted)}
+.meta b{color:var(--ink);font-weight:700}
+.open{font-weight:700}
+.open.y{color:var(--good)} .open.n{color:var(--muted)}
+.stars{display:inline-flex;align-items:center;gap:6px}
+.stars i{font-style:normal;color:var(--star);letter-spacing:1px}
+.stars a{color:var(--muted)}
+.deal{font-size:15.5px}
+.how{font-size:14px;background:var(--mist);border-radius:10px;padding:10px 12px}
+.how b{display:block;font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin-bottom:2px}
+.code{display:flex;gap:8px;align-items:center;margin-top:8px;flex-wrap:wrap}
+.code kbd{font:800 15px ui-monospace,SFMono-Regular,Menlo,monospace;background:var(--surface);border:1.5px dashed var(--blue);padding:6px 10px;border-radius:8px;user-select:all;color:var(--ink)}
+.mini{font:700 13px var(--f-body);border:1.5px solid var(--line);background:var(--surface);color:var(--ink);padding:6px 10px;border-radius:8px;cursor:pointer}
+.fact{font-size:14px;color:var(--muted);border-left:3px solid var(--sky);padding-left:10px}
+.fact a{color:var(--muted)}
+blockquote{margin:0;font-size:14.5px;font-style:italic}
+blockquote cite{display:block;font-style:normal;font-size:12px;color:var(--muted);margin-top:2px}
+.links{margin-top:auto;display:flex;flex-wrap:wrap;gap:8px;padding-top:4px}
+.links a{font:700 13.5px var(--f-body);text-decoration:none;padding:8px 12px;border-radius:999px;border:1.5px solid var(--line);color:var(--ink)}
+.links a:hover{border-color:var(--blue)}
+.links a.vote{background:var(--blue);border-color:var(--blue);color:#FFFFFF}
+.empty{padding:28px;border:1.5px dashed var(--line);border-radius:var(--r);color:var(--muted);text-align:center}
+
+.grp{font-size:22px;font-weight:900;color:var(--navy);margin:28px 0 12px;display:flex;align-items:baseline;gap:10px}
+.grp:first-child{margin-top:0}
+.grp span{font-size:14px;font-weight:700;color:var(--muted)}
+.votenote{margin:0;font-size:12.5px;color:var(--muted)}
+.dl{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:10px;font-size:14px;color:var(--muted)}
+.dl a{font:700 13.5px var(--f-body);text-decoration:none;padding:7px 12px;border-radius:999px;border:1.5px solid var(--line);color:var(--ink);background:var(--surface)}
+.dl a:hover{border-color:var(--blue)}
+
+/* Vote */
+.vote-wrap{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:28px;align-items:start}
+.panel{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:22px;min-width:0}
+.steps{margin:14px 0 18px;padding-left:20px;display:grid;gap:8px}
+.bars{display:grid;gap:10px}
+.bar{display:grid;grid-template-columns:150px minmax(0,1fr) 44px;gap:10px;align-items:center;font-size:14.5px}
+.bar .track{height:14px;background:var(--mist);border-radius:999px;overflow:hidden}
+.bar .fill{height:100%;background:var(--blue);border-radius:999px;min-width:2px}
+.bar .n{text-align:right;font-weight:700}
+.bar.lead .fill{background:var(--navy)}
+.reasons{display:grid;gap:12px;margin-top:20px}
+.reason{background:var(--mist);border-radius:12px;padding:12px 14px;font-size:14.5px}
+.reason cite{display:block;font-style:normal;font-size:12.5px;color:var(--muted);margin-top:4px}
+
+/* Numbers */
+.leaders{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:16px}
+.lead-card{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);overflow:hidden;min-width:0}
+.lead-card .art{height:104px}
+.lead-card .art svg.motif{width:92px;height:92px}
+.lead-card .art h3{position:relative;font-size:19px;font-weight:900;color:var(--ink);max-width:60%}
+.lead-rows{padding:12px 16px 16px;display:grid;gap:10px}
+.lead-row{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 10px;align-items:baseline;background:none;border:0;text-align:left;padding:0;font:inherit;color:var(--ink);cursor:pointer}
+.lead-row small{grid-column:1/-1;font-size:11.5px;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.06em}
+.lead-row b{font-weight:800;min-width:0} .lead-row span{font-weight:800;color:var(--kat);white-space:nowrap}
+.lead-row.none{cursor:default} .lead-row.none b{font-weight:600;color:var(--muted)}
+.lead-row:not(.none):hover b{text-decoration:underline}
+.spa-grid{display:grid;grid-template-columns:1fr;gap:24px;margin-top:8px}
+.spa-grid .facts{grid-template-columns:repeat(auto-fit,minmax(280px,1fr))}
+.spa-grid>div{min-width:0}
+.spa-h{font-size:18px;font-weight:900;margin:24px 0 12px;color:var(--ink)}
+.quotes,.facts{display:grid;gap:12px}
+.quote{margin:0;background:var(--surface);border:1px solid var(--line);border-left:4px solid var(--kat);border-radius:12px;padding:14px 16px;font-family:var(--f-display);font-weight:700;font-size:16.5px;color:var(--ink)}
+.quote cite{display:block;font-family:var(--f-body);font-style:normal;font-weight:600;font-size:12.5px;color:var(--muted);margin-top:6px}
+.quote cite a{color:inherit}
+.fact-i{display:grid;grid-template-columns:44px minmax(0,1fr);gap:12px;align-items:start;background:var(--mist);border-radius:12px;padding:12px 14px;font-size:14.5px;color:var(--ink)}
+.fact-i svg.motif{width:44px;height:44px;color:var(--kat)}
+.fact-i b{display:block;font-family:var(--f-display);font-weight:900;cursor:pointer}
+.figures{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px}
+.fig{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:18px}
+.fig b{display:block;font-family:var(--f-display);font-weight:900;font-size:34px;color:var(--navy);line-height:1.05}
+.fig p{margin:6px 0 0;font-size:14.5px;color:var(--muted)}
+
+/* Asked */
+.asked{display:flex;flex-wrap:wrap;gap:8px}
+.asked .pill{font-size:13px;padding:6px 12px}
+.legend{display:flex;flex-wrap:wrap;gap:14px;font-size:13px;color:var(--muted);margin-bottom:14px}
+
+/* Tip */
+.tipgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:18px}
+.tip{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:22px;display:flex;flex-direction:column;gap:10px}
+.tip h3{font-size:22px;font-weight:900;color:var(--navy)}
+.tip p{margin:0;color:var(--muted)}
+.tip .btn{align-self:flex-start;margin-top:6px}
+
+.ai-wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:32px;align-items:start}
+.ai-form{background:rgba(255,255,255,.06);border:1px solid rgba(155,218,243,.25);border-radius:var(--r);padding:20px;display:grid;gap:12px;min-width:0}
+.ai-form label{display:grid;gap:6px;font-size:13px;font-weight:700;color:#B9D6EA}
+.ai-form input,.ai-form textarea{font:15px var(--f-body);color:#FFFFFF;background:rgba(3,17,39,.55);border:1.5px solid rgba(155,218,243,.35);border-radius:10px;padding:10px 12px;width:100%;resize:vertical}
+.ai-form input:focus,.ai-form textarea:focus{outline:none;border-color:#3CB9EC}
+.ai-row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.ai-btns{display:flex;flex-wrap:wrap;gap:10px}
+.ai-note{margin:0;font-size:12.5px;color:#93B6D2}
+@media (max-width:860px){.ai-wrap{grid-template-columns:1fr}}
+@media (max-width:420px){.ai-row{grid-template-columns:1fr}}
+footer{border-top:1px solid var(--line);padding-block:28px 40px;color:var(--muted);font-size:14px}
+footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
+
+@media (max-width:860px){
+  .band .wrap,.vote-wrap{grid-template-columns:1fr}
+  .radar{max-width:340px}
+  .bar{grid-template-columns:110px minmax(0,1fr) 36px}
+}
+@media (max-width:520px){
+  .tools input[type=search]{width:120px}
+  .grid{grid-template-columns:1fr}
+  .stat b{font-size:30px}
+}
+</style>
+
+<script id="rk-data" type="application/json">{"uppdaterad": "2026-12-16", "formular": "https://docs.google.com/forms/d/e/1FAIpQLSdvvSouMEFWuwYC2jcmcNWkr6KRCyAzIoFfQq-ukq4kHI197Q/viewform", "formular_rost_falt": "entry.1639483838", "origin": {"namn": "Söderhallarna", "adress": "Medborgarplatsen 3, Stockholm", "lat": 59.3144841, "lng": 18.0711987}, "stallen": [{"id": "hornsgatan", "namn": "Hornsgatan Kvarterskrog", "formnamn": "Hornsgatan Kvarterskrog", "status": "ja", "typ": ["lunch", "middag", "aw"], "motiv": "glas", "rabatt_pct": 20, "rabatt_kort": "−20 %", "rabatt_text": "20 % på lunch och after work.", "sa_har": "Visa att du jobbar på Ramboll.", "adress": "Hornsgatan 81", "lat": 59.3172043, "lng": 18.0500373, "gang_m": 1740, "pris": "Dagens lunch 155 kr, huvudrätter 170–350 kr", "betyg": {"varde": 4.1, "antal": 393, "kalla": "Google", "url": "https://thatsup.co.uk/stockholm/restaurant/hornsgatan-kvarterskrog-barservering"}, "fakta": "Bockholmengruppens krog vid Zinkensdamm, öppnad 2022. I källaren finns ett eget vinrum för upp till 20 personer, bra för teamfester.", "fakta_url": "https://hornsgatankvarterskrog.com/", "citat": null, "webb": "https://hornsgatankvarterskrog.com/", "tider": {"1": [11.5, 22], "2": [11.5, 22], "3": [11.5, 23], "4": [11.5, 23], "5": [11.5, 24], "6": [12, 24], "0": [12, 22]}, "kategori": "mat"}, {"id": "matboden", "namn": "Matboden Södermalm", "formnamn": "Matboden Södermalm", "status": "ja", "typ": ["middag", "aw"], "motiv": "gaffel", "rabatt_pct": 20, "rabatt_kort": "−20 %", "rabatt_text": "20 % på mat och dryck. Ett rabattkort med fler erbjudanden kommer senare.", "sa_har": "Visa att du jobbar på Ramboll.", "adress": "Folkungagatan 78", "lat": 59.314741, "lng": 18.0785258, "gang_m": 410, "pris": "Mellanklass, trerätters 650 kr", "betyg": {"varde": 4.4, "antal": 419, "kalla": "Google", "url": "https://restaurantguru.com/Matboden-Sodermalm-Stockholm"}, "fakta": "Allt lagas från grunden: hemgjord pasta, egenstoppad korv och egen glass. Grillmixen beställs en dag i förväg.", "fakta_url": "https://www.matbod.se/sodermalm", "citat": null, "webb": "https://www.matbod.se/sodermalm", "tider": {"1": [16, null], "2": [16, null], "3": [16, null], "4": [16, null], "5": [16, null], "6": [13, null], "0": null}, "kategori": "mat"}, {"id": "brothertuck", "namn": "Brother Tuck", "formnamn": "Brother Tuck", "status": "ja", "typ": ["aw", "middag"], "motiv": "pint", "rabatt_pct": 15, "rabatt_kort": "−15 % mat", "rabatt_text": "15 % på all mat och 10 % på dryck, måndag–fredag 16–19.", "sa_har": "Visa att du jobbar på Ramboll när du beställer. De hjälper gärna till med bordsbokning för större gäng.", "adress": "Götgatan 85, Skanstull", "lat": 59.3098647, "lng": 18.075769, "gang_m": 700, "pris": "Lägre mellanklass, burgare runt 190 kr", "betyg": {"varde": 3.9, "antal": 1167, "kalla": "Google", "url": "https://thatsup.co.uk/stockholm/bar/brother-tuck"}, "fakta": "Kallas Tucken av stammisarna. Musikquiz i källaren på onsdagar sedan 2020.", "fakta_url": "https://masterlyquiz.se/BrotherTuck/index.php", "citat": null, "webb": "https://brothertuck.se/", "tider": {"1": [14, 24], "2": [14, 25], "3": [14, 25], "4": [14, 25], "5": [14, 27], "6": [12, 27], "0": [12, 24]}, "kategori": "bar"}, {"id": "kvarnen", "namn": "Kvarnen", "formnamn": "Kvarnen", "status": "ja", "typ": ["lunch", "aw", "middag"], "motiv": "kvarn", "rabatt_pct": 10, "rabatt_kort": "−10 %", "rabatt_text": "10 % på lunchen måndag–fredag 11–15 och 10 % på after work måndag–torsdag (vissa tider).", "sa_har": "Visa att du jobbar på Ramboll.", "adress": "Tjärhovsgatan 4", "lat": 59.3148417, "lng": 18.0742083, "gang_m": 100, "pris": "Dagens lunch 175 kr", "betyg": {"varde": 4.2, "antal": 4660, "kalla": "Google", "url": "https://thatsup.se/stockholm/restaurang/kvarnen"}, "fakta": "Öppnade 1908 och fick namn efter en kvarn som stod på platsen i över 200 år. På 1930-talet fick man varmrätt, bröd, mjölk och kaffe för 60 öre.", "fakta_url": "https://www.kvarnen.com/sv/om", "citat": null, "webb": "https://www.kvarnen.com/", "tider": {"1": [11, 23], "2": [11, 23], "3": [11, 24], "4": [11, 24], "5": [11, 27], "6": [11.5, 27], "0": [11.5, 23]}, "kategori": "mat"}, {"id": "zazha", "namn": "ZAZHA", "formnamn": "ZAZHA", "status": "ja", "typ": ["lunch", "aw", "middag"], "motiv": "skal", "rabatt_pct": 10, "rabatt_kort": "−10 % allt", "rabatt_text": "10 % på allt, även på deras dagliga erbjudanden. Dagens skål kostar 99 eller 119 kr och en pint Guinness 75 kr.", "sa_har": "Ladda ner appen Pong, skapa ett konto och skriv in koden. Sedan dras 10 % automatiskt när du beställer via QR-koden vid bordet.", "kod": "ZAZHALOVEME", "adress": "Paviljongen på Medborgarplatsen", "lat": 59.31452, "lng": 18.0722, "gang_m": 60, "pris": "Dagens skål 99–119 kr", "betyg": null, "fakta": "Öppnade 23 oktober 2026 när Söderhallarna återinvigdes. Tar inga bordsbokningar för vanliga besök, men fixar teamluncher och större AW om man hör av sig.", "fakta_url": "https://zazha.se/", "citat": null, "webb": "https://zazha.se/", "tider": {"0": [11, 23], "1": [11, 23], "2": [11, 23], "3": [11, 25], "4": [11, 25], "5": [11, 25], "6": [11, 25]}, "kategori": "mat"}, {"id": "shotluckan", "namn": "Shotluckan", "formnamn": "Shotluckan", "status": "ja", "typ": ["aw"], "motiv": "shot", "rabatt_pct": 10, "rabatt_kort": "−10 % med VIP-kort", "rabatt_text": "Erbjuder en gemensam intro-AW med 30–50 % rabatt den kvällen. Där delas VIP-kort ut som sedan ger 10 % för alla på Ramboll.", "sa_har": "VIP-kortet delas ut på första gemensamma AW:n. Inget datum är satt än.", "adress": "Götgatan 68", "lat": 59.3131121, "lng": 18.0736979, "gang_m": 210, "pris": "Minimidebitering 295 kr per person vid bordsbokning", "betyg": {"varde": 4.5, "antal": 235, "kalla": "Google", "url": "https://thatsup.dk/stockholm/bar/shotluckan"}, "fakta": "Varje shot serveras som en liten show med rök, flammor eller bubblor. Här finns också sällskapsspel som Jenga.", "fakta_url": "https://shotluckan.se/stockholm", "citat": null, "webb": "https://shotluckan.se/stockholm/", "alder": "20 år fre–lör, 18 år övriga dagar", "tider": {"1": null, "2": [18, 25], "3": [18, 27], "4": [18, 27], "5": [16, 27], "6": [16, 27], "0": [18, 25]}, "kategori": "bar"}, {"id": "sats", "namn": "SATS SoFo", "formnamn": "SATS", "status": "ja", "typ": ["gym"], "motiv": "hantel", "rabatt_pct": 30, "rabatt_kort": "minst −30 %", "rabatt_text": "Minst 30 % rabatt för oss på Ramboll. Detaljerna kommer.", "sa_har": "Villkoren är inte klara än. Vi uppdaterar här när de är det.", "adress": "Kocksgatan 12", "lat": 59.3137506, "lng": 18.0759861, "gang_m": 250, "pris": "Ordinarie från 779 kr per månad", "betyg": null, "fakta": "Närmaste SATS. Har bastu, fria vikter och en varm studio. Hette tidigare SATS Medborgarplatsen.", "fakta_url": "https://www.sats.se/gym/stockholm/sofo", "citat": null, "webb": "https://www.sats.se/gym/stockholm/sofo", "tider": {"1": [6, 23], "2": [6, 23], "3": [6, 23], "4": [6, 23], "5": [6, 21], "6": [8, 20], "0": [8, 21]}, "kategori": "gym"}, {"id": "biblioteket", "namn": "Biblioteket Live", "formnamn": null, "status": "aterkommer", "typ": ["lunch", "middag", "aw"], "motiv": "bok", "rabatt_pct": null, "rabatt_kort": "Återkommer", "rabatt_text": "Vill gärna ha ett samarbete och återkommer med ett upplägg för lunch, middag, AW och event.", "adress": "Medborgarplatsen 2", "lat": 59.31428053, "lng": 18.07285335, "gang_m": 80, "pris": "Dagens lunch 155 kr", "betyg": {"varde": 3.7, "antal": 818, "kalla": "Google", "url": "https://wanderlog.com/place/details/3599764/biblioteket-live"}, "fakta": "Ligger i det gamla biblioteket i Medborgarhuset, bland K-märkta bokhyllor, med fyra barer på tre våningar.", "fakta_url": "https://www.bokabord.se/restaurang/biblioteket-live", "citat": null, "webb": "https://www.biblioteketlive.se/", "tider": {"1": [11, 23], "2": [11, 23], "3": [11, 25], "4": [11, 25], "5": [11, 27], "6": [12, 27], "0": null}, "kategori": "bar"}, {"id": "kafesoder", "namn": "Kafé Søder", "formnamn": null, "status": "aterkommer", "typ": ["aw", "lunch"], "motiv": "pint", "rabatt_pct": null, "rabatt_kort": "Kort på väg", "rabatt_text": "Kortet som gäller på både lunch och AW är beställt och kommer snarast. Villkoren är inte klara än.", "adress": "I Söderhallarna", "lat": 59.3144841, "lng": 18.0711987, "gang_m": 0, "pris": null, "betyg": null, "fakta": "Svensk-danskt ölkafé från gänget bakom Tjoget, med smørrebrød, kroppkakor och akvavit. Öppnade i oktober.", "fakta_url": "https://www.timeout.com/stockholm/news/kafe-soder-soderhallarna-092226", "citat": null, "webb": "https://kafesoder.com", "tider": null, "kategori": "bar"}, {"id": "sjomatbaren", "namn": "Sjömatbaren", "formnamn": null, "status": "aterkommer", "typ": ["lunch"], "motiv": "fisk", "rabatt_pct": null, "rabatt_kort": "Efter nyår", "rabatt_text": "Tittar på ett lojalitetsupplägg och återkommer med förslag före inflyttningen. De bygger också en beställningssida och hoppas att den är klar när vi flyttar in.", "adress": "I Söderhallarna", "lat": 59.3144841, "lng": 18.0711987, "gang_m": 0, "pris": "Lunchlådor 119–169 kr", "betyg": null, "fakta": "Platschefen började som kock i Söderhallarna redan 1994.", "fakta_url": "https://www.besoksliv.se/nyheter/sjomatbaren-pa-plats-i-nyrenoverade-soderhallarna", "citat": null, "webb": "https://www.sjomatbaren.se/en", "tider": {"1": [10, 20], "2": [10, 20], "3": [10, 20], "4": [10, 20], "5": [10, 20], "6": [10, 18], "0": [10, 18]}, "kategori": "mat"}, {"id": "ica", "namn": "ICA Kvantum Södermalm", "formnamn": null, "status": "aterkommer", "typ": ["lunch", "butik"], "motiv": "kasse", "rabatt_pct": null, "rabatt_kort": "Återkommer", "rabatt_text": "Butikschefen kollar upp en rabatt på lunch, färdigmat och fika och återkommer.", "adress": "Magnus Ladulåsgatan 40", "lat": 59.3124226, "lng": 18.0658896, "gang_m": 600, "pris": null, "betyg": {"varde": 4.2, "antal": 733, "kalla": "Google", "url": "https://stanplats.se/foretag/ica-kvantum-sodermalm/"}, "fakta": "Har salladsbar, konditori och catering, och ett apotek inne i butiken.", "fakta_url": "https://www.ica.se/butiker/kvantum/stockholm/ica-kvantum-sodermalm-1004222/tjanster", "citat": null, "webb": "https://www.ica.se/butiker/kvantum/stockholm/ica-kvantum-sodermalm-1004222", "tider": {"0": [7, 22], "1": [7, 22], "2": [7, 22], "3": [7, 22], "4": [7, 22], "5": [7, 22], "6": [7, 22]}, "kategori": "butik"}, {"id": "kajsasfisk", "namn": "Kajsas Fisk", "formnamn": null, "status": "ja", "typ": ["lunch"], "motiv": "fisk", "rabatt_pct": 10, "rabatt_kort": "−10 % lunch", "rabatt_text": "10 % på alla huvudrätter måndag–fredag kl. 11–14. Kajsas Fisk föreslår att upplägget testas i tre månader och sedan utvärderas.", "sa_har": "Visa att du jobbar på Ramboll när du betalar.", "adress": "I Söderhallarna", "lat": 59.3144841, "lng": 18.0711987, "gang_m": 0, "pris": null, "betyg": null, "fakta": "Familjeägd fiskbistro som funnits i Hötorgshallen i 40 år och nu har en systerrestaurang i Söderhallarna. Mest känd för fisksoppan, lagad efter originalreceptet från 1980-talet.", "fakta_url": "https://corporate.al.se/press/nyheter/2026/klassikern-kajsas-fisk-oppnar-ny-restaurang-i-sode", "citat": null, "webb": "https://kajsasfisk.se/", "tider": {"1": [10, 19], "2": [10, 19], "3": [10, 19], "4": [10, 19], "5": [10, 19], "6": [10, 17], "0": [10, 17]}, "kategori": "mat"}, {"id": "astrid", "namn": "Brasserie Astrid", "formnamn": null, "status": "ja", "typ": ["lunch", "aw", "middag"], "motiv": "glas", "rabatt_pct": 10, "rabatt_kort": "−10 %", "rabatt_text": "10 % stammispris på notan, både vid lunch och after work.", "sa_har": "Säg att du kommer från Ramboll.", "adress": "Mälartrappan 5, Slussen", "lat": 59.320306, "lng": 18.0715, "gang_m": 840, "pris": "Mellanklass", "betyg": null, "fakta": "Öppnade 29 maj 2026 på Mälarterrassen vid Slussen. Restaurangen har tre våningar, och längst ner öppnar panoramafönster upp sig mot vattnet.", "fakta_url": "https://www.bokabord.se/sv/artiklar/premiar-for-brasserie-astrid-i-slussen", "citat": null, "webb": "https://brasserieastrid.se/", "tider": {"1": [11.5, 24], "2": [11.5, 24], "3": [11.5, 25], "4": [11.5, 25], "5": [11.5, 25], "6": [11.5, 25], "0": [11.5, 24]}, "kategori": "mat"}, {"id": "scandicmalmen", "namn": "Scandic Malmen", "formnamn": null, "status": "ja", "typ": ["aw", "lunch"], "motiv": "pint", "rabatt_pct": 10, "rabatt_kort": "−10 % på notan", "rabatt_text": "10 % på notan. Lunch serveras bara på fredagar, då är det schnitzel för 135 kr.", "sa_har": "Visa att du jobbar på Ramboll.", "adress": "Götgatan 49–51", "lat": 59.314553, "lng": 18.0735572, "gang_m": 170, "pris": "Fredagslunch med schnitzel 135 kr", "betyg": null, "fakta": "Lilla Hotellbaren ligger på hotellets gatuplan vid Medborgarplatsen, med livemusik och DJ flera kvällar i veckan, oftast jazz.", "fakta_url": "https://www.visitstockholm.se/o/lilla-hotellbaren", "citat": null, "webb": "https://www.scandichotels.com/sv/hotell/scandic-malmen", "tider": {"1": [16, 22], "2": [16, 23], "3": [16, 24], "4": [16, 24], "5": [14, 25], "6": [14, 25], "0": [16, 22]}, "kategori": "bar"}, {"id": "amida", "namn": "Amida Kolgrill", "formnamn": null, "status": "ja", "typ": ["lunch"], "motiv": "gaffel", "rabatt_pct": 10, "rabatt_kort": "−10 % lunch", "rabatt_text": "10 % på lunchbeställningar måndag–fredag under lunchtid, på plats, som avhämtning eller levererat till Söderhallarna. De föreslår en testperiod på en månad.", "sa_har": "Amida tar fram en företagskod eller beställningslänk. Den är inte skickad än, så vi uppdaterar här när den finns.", "adress": "Folkungagatan 76", "lat": 59.3147242, "lng": 18.0783935, "gang_m": 530, "pris": "Lunch från 120 kr", "betyg": null, "fakta": "Södermalms första kolgrill. Grundaren Hayati Kalkan tog 2006 över en liten restaurang på Söder och lagar maten från grunden över kol.", "fakta_url": "https://amida.se/om-oss", "citat": null, "webb": "https://amida.se/folkungagatan", "tider": {"1": [10, 23], "2": [10, 23], "3": [10, 23], "4": [10, 23], "5": [10, 23], "6": [11, 23], "0": [11, 23]}, "kategori": "mat"}, {"id": "houseofshapes", "namn": "House of Shapes", "formnamn": null, "status": "ja", "typ": ["gym"], "motiv": "hantel", "rabatt_pct": 15, "rabatt_kort": "Avtalspris 5 940 kr/år", "rabatt_text": "Avtalspris för gym och gruppträning 2027: 5 940 kr för 12 månader (ordinarie 7 020 kr), eller 495 kr i månaden med autogiro (ordinarie 595 kr). Ingen bindningstid, men två månaders uppsägning.", "sa_har": "Kortet betalas kontant på plats eller via faktura, eller så väljer du autogiro. Hur du visar att du jobbar på Ramboll är inte klart än.", "adress": "Hornsgatan 103", "lat": 59.3161837, "lng": 18.0434841, "gang_m": 2060, "pris": "Ordinarie 595 kr per månad", "betyg": null, "fakta": "Gym och dansskola under samma tak. På gruppträningsschemat finns riktiga dansklasser, de så kallade SHAPES-klasserna.", "fakta_url": "https://houseofshapes.se/klasser", "citat": null, "webb": "https://houseofshapes.se/", "tider": {"1": [6.5, 22.5], "2": [6.5, 22.5], "3": [6.5, 22.5], "4": [6.5, 22.5], "5": [6.5, 20], "6": [9, 17], "0": [9, 21]}, "kategori": "gym"}, {"id": "moumo", "namn": "Moumo", "formnamn": null, "status": "ja", "typ": ["gym"], "motiv": "hantel", "rabatt_pct": 15, "rabatt_kort": "−15 % medlemskap", "rabatt_text": "Ett gratis prova-på-tillfälle, klättring eller yoga, och 15 % rabatt på ordinarie medlemskap.", "sa_har": "Hur du visar att du jobbar på Ramboll är inte klart än.", "adress": "Götgatan 78, Skrapan", "lat": 59.3120319, "lng": 18.0740049, "gang_m": 410, "pris": "Medlemskap från 590 kr per månad", "betyg": {"varde": 4.7, "antal": 209, "kalla": "Google", "url": "https://studiomaps.app/studio/moumo"}, "fakta": "Tre våningar klättring, två yogastudior, restaurang, butik och gym i Skrapan.", "fakta_url": "https://www.moumo.se/", "citat": null, "webb": "https://www.moumo.se/", "tider": {"1": [6.5, 23], "2": [6.5, 23], "3": [6.5, 23], "4": [6.5, 23], "5": [6.5, 23], "6": [9, 23], "0": [9, 23]}, "kategori": "gym"}, {"id": "forma", "namn": "Restaurang Forma", "formnamn": null, "status": "ja", "typ": ["lunch", "aw", "middag"], "motiv": "gaffel", "rabatt_pct": 10, "rabatt_kort": "−10 %", "rabatt_text": "10 % på notan, samma rabatt som deras lunchstammisar får. På after work finns dessutom stammispriser på öl, vin och cava.", "sa_har": "Säg att du jobbar på Ramboll innan du beställer. Forma rekommenderar att boka bord till lunch.", "adress": "Hornsbruksgatan 28, Hornstull", "lat": 59.3161104, "lng": 18.0345027, "gang_m": 2720, "pris": "Dagens lunch 155 kr", "betyg": null, "fakta": "Fransk-asiatisk bistro och bar i Hornstull som har funnits med i Michelinguiden 2024, 2025 och 2026.", "fakta_url": "https://www.restaurangforma.se/", "citat": {"text": "Forma är ett av Hornstulls säkraste kort", "kalla": "Thatsup", "url": "https://thatsup.se/stockholm/restaurang/restaurang-forma"}, "webb": "https://www.restaurangforma.se/", "tider": {"1": [11.5, 23], "2": [11.5, 23], "3": [11.5, 24], "4": [11.5, 24], "5": [11.5, 25], "6": [12, 25], "0": [12, 23]}, "kategori": "mat"}, {"id": "studio", "namn": "Studio32", "formnamn": null, "status": "ja", "typ": ["gym"], "motiv": "hantel", "rabatt_pct": null, "rabatt_kort": "2 000 kr/pass", "rabatt_text": "Coachledda pass där vi har studion helt för oss själva en fast tid i veckan eller månaden, tidig morgon eller lunch, för 8–10 personer. Rambolls pris är 2 000 kr per pass, med tre månaders provperiod och därefter tolv månaders bindningstid.", "sa_har": "Inget upplägg är bestämt än. Blir det av tar Studio32 fram en egen bokningssida för oss.", "adress": "Rosenlundsgatan 32B", "lat": 59.314883, "lng": 18.0564814, "gang_m": 1090, "pris": "Inga medlemskap", "betyg": null, "fakta": "Kvartersgym med vardagsrumskänsla, med personlig träning och bootcamps. Gruppträningen har inga medlemskap och ingen bindningstid.", "fakta_url": "https://studio32sthlm.se/", "citat": null, "webb": "https://studio32sthlm.se/", "tider": null, "kategori": "gym"}, {"id": "hermans", "namn": "Hermans", "formnamn": null, "status": "ja", "typ": ["lunch"], "motiv": "gaffel", "rabatt_pct": null, "rabatt_kort": "175 kr buffé", "rabatt_text": "175 kr för lunchbuffé inklusive kaffe och te.", "sa_har": "Hur du visar att du jobbar på Ramboll är inte klart än.", "adress": "Fjällgatan 23B", "lat": 59.3174768, "lng": 18.0839108, "gang_m": 990, "pris": "Lunchbuffé 175 kr med Rambollpriset", "betyg": null, "fakta": null, "fakta_url": null, "citat": null, "webb": "http://www.hermans.se", "tider": null, "kategori": "mat"}, {"id": "sinramen", "namn": "SIN Söderhallarna", "formnamn": null, "status": "ja", "typ": ["lunch", "aw"], "motiv": "skal", "rabatt_pct": 20, "rabatt_kort": "−20 % takeaway", "rabatt_text": "20 % rabatt på takeaway. Ett erbjudande för AW tas fram och kommer senare.", "sa_har": "Visa din personalbricka när du betalar.", "adress": "I Söderhallarna", "lat": 59.3144841, "lng": 18.0711987, "gang_m": 0, "pris": null, "betyg": null, "fakta": null, "fakta_url": null, "citat": null, "webb": null, "tider": null, "kategori": "mat"}, {"id": "stadshotell", "namn": "Stockholm Stadshotell", "formnamn": null, "status": "ja", "typ": ["lunch", "aw", "middag"], "motiv": "glas", "rabatt_pct": 15, "rabatt_kort": "−15 % i Bistron", "rabatt_text": "Friends of the House: 15 % rabatt i Bistron, och varje medlem kan ta med upp till tre gäster. Dessutom 20 % på mötesrum och 10 % när du bokar rum. Veckans lunch, två rätter att välja mellan, 210 kr. Business Lunch 350 kr med kockens förrätt, veckans lunch samt kaffe och kaka.", "sa_har": "Registrera dig i appen WasHere via QR-koden eller länken i infobladet, och visa medlemskortet i appen för personalen.", "adress": "Björngårdsgatan 23", "lat": 59.3151965, "lng": 18.0668529, "gang_m": 320, "pris": "Veckans lunch 210 kr", "betyg": null, "fakta": null, "fakta_url": null, "citat": null, "webb": "https://stockholmstadshotell.com/", "tider": null, "kategori": "mat"}, {"id": "herno", "namn": "Hernö Gin Bar", "formnamn": null, "status": "ja", "typ": ["lunch"], "motiv": "glas", "rabatt_pct": 10, "rabatt_kort": "−10 % lunch", "rabatt_text": "10 % rabatt på maten vid lunch. Ingen rabatt på kvällarna.", "sa_har": "Säg att du jobbar på Ramboll och visa personalbrickan när du betalar.", "adress": "Hornsgatan 1", "lat": 59.3197308, "lng": 18.070235, "gang_m": 730, "pris": null, "betyg": null, "fakta": null, "fakta_url": null, "citat": null, "webb": "https://www.hernogin.com", "tider": null, "kategori": "bar"}, {"id": "hollybush", "namn": "The Holly Bush", "formnamn": null, "status": "ja", "typ": ["lunch", "aw"], "motiv": "pint", "rabatt_pct": 10, "rabatt_kort": "−10 % lunch", "rabatt_text": "10 % rabatt på lunch. Holly Hours, deras afterworkpriser, gäller hela dagen. Större sällskap på afterwork bjuds på lite snacks, till exempel nachochips och nötter.", "sa_har": "Säg i kassan att du kommer från Ramboll och visa företagslegitimation eller personalbricka.", "adress": "Götgatan 82", "lat": 59.3114133, "lng": 18.0744245, "gang_m": 480, "pris": null, "betyg": null, "fakta": null, "fakta_url": null, "citat": null, "webb": null, "tider": null, "kategori": "bar"}, {"id": "yogafolks", "namn": "Yoga Folks", "formnamn": null, "status": "ja", "typ": ["gym"], "motiv": "hantel", "rabatt_pct": 20, "rabatt_kort": "−20 % medlemskap", "rabatt_text": "20 % rabatt på årsmedlemskap och 10-klippkort, ljusterapi ingår i båda.", "sa_har": "Mejla hello@yogafolks.se från din Ramboll-adress.", "adress": "Åsögatan 166", "lat": 59.3142598, "lng": 18.0848137, "gang_m": 970, "pris": null, "betyg": null, "fakta": null, "fakta_url": null, "citat": null, "webb": "http://www.yogafolks.se/", "tider": null, "kategori": "gym"}, {"id": "dhira", "namn": "Dhira yogastudio", "formnamn": null, "status": "aterkommer", "typ": ["gym"], "motiv": "hantel", "rabatt_pct": null, "rabatt_kort": "Återkommer", "rabatt_text": "Välkomnar Ramboll-anställda till studion och vill prata om behov och förväntningar. Kan nog erbjuda någon form av rabatt på kurser, men inget är fastställt än.", "sa_har": null, "adress": "Maria Skolgata 40", "lat": 59.3151938, "lng": 18.0554609, "gang_m": 1120, "pris": null, "betyg": null, "fakta": null, "fakta_url": null, "citat": null, "webb": "http://www.coachingyoga.se", "tider": null, "kategori": "gym"}, {"id": "fightbox", "namn": "Fightbox Slussen", "formnamn": null, "status": "ja", "typ": ["gym"], "motiv": "hantel", "rabatt_pct": null, "rabatt_kort": "Företagskonto", "rabatt_text": "Fightbox föreslår ett företagskonto med en pott krediter som medarbetarna bokar klasser med: minst 100 krediter à 200 kr, giltiga i 12 månader, och varje medarbetare får eget inlogg. De kan också ordna en egen företagsklass där vi väljer koncept, tid och plats.", "sa_har": "Inget upplägg är bestämt än.", "adress": "Katarinavägen 20", "lat": 59.3188583, "lng": 18.0748576, "gang_m": 660, "pris": null, "betyg": null, "fakta": null, "fakta_url": null, "citat": null, "webb": "https://www.fightbox.se/", "tider": null, "kategori": "gym"}, {"formnamn": null, "status": "ja", "betyg": null, "fakta": null, "fakta_url": null, "citat": null, "tider": null, "pris": null, "id": "brisket", "namn": "Brisket & Friends", "typ": ["lunch", "aw"], "motiv": "gaffel", "rabatt_pct": 10, "rabatt_kort": "−10 % lunch", "rabatt_text": "10 % på lunch. After work måndag–fredag 15–18: öl och vin 59 kr samt 20 % på matnotan.", "sa_har": "Visa passerbricka, visitkort eller liknande i baren.", "adress": "Östgötagatan 25", "lat": 59.3158993, "lng": 18.0762276, "webb": "https://www.brisketandfriends.se/", "kategori": "mat", "gang_m": 420}, {"formnamn": null, "status": "ja", "betyg": null, "fakta": null, "fakta_url": null, "citat": null, "tider": null, "pris": null, "id": "tandea", "namn": "Tandea Södermalm", "typ": ["behandling"], "motiv": "kasse", "rabatt_pct": 20, "rabatt_kort": "−20 % på all vård", "rabatt_text": "20 % rabatt på all vård. Abonnemangstandvård erbjuds också till rabatterat pris.", "sa_har": "Hur du visar att du jobbar på Ramboll är inte klart än.", "adress": "Högbergsgatan 93", "lat": 59.3148257, "lng": 18.0595899, "webb": "https://www.tandea.se/tandvard/abonnemangstandvard/", "kategori": "butik", "gang_m": 860}, {"formnamn": null, "status": "ja", "betyg": null, "fakta": "CrossFit-box på 460 kvadratmeter som öppnade i januari 2015.", "fakta_url": "https://f4lcrossfit.com/en/f4lcrossfit-sofo", "citat": null, "tider": {"1": [6, 22], "2": [6, 22], "3": [6, 22], "4": [6, 22], "5": [6, 22], "6": [8, 18], "0": [8, 18]}, "pris": null, "id": "f4l", "namn": "Fit4Life SoFo (F4L)", "typ": ["gym"], "motiv": "hantel", "rabatt_pct": 15, "rabatt_kort": "−15 % medlemskap", "rabatt_text": "15 % rabatt på samtliga medlemskap hos Fit4Life.", "sa_har": "Kontakta eric@f4lcrossfit.com och uppge att du arbetar på Ramboll.", "adress": "Katarina Bangata 44", "lat": 59.3111565, "lng": 18.0811898, "webb": "https://www.f4lcrossfit.com", "kategori": "gym", "gang_m": 880}, {"formnamn": null, "status": "ja", "betyg": null, "fakta": "Tränar i ÅSÖ 117 med fyra kampsportssalar på över 500 kvadratmeter, gym och bastu. De två första veckorna är gratis.", "fakta_url": "https://www.bjj.se/", "citat": null, "tider": null, "pris": null, "id": "teamleites", "namn": "Team Leites BJJ", "typ": ["gym"], "motiv": "hantel", "rabatt_pct": 50, "rabatt_kort": "−50 % medlemsavgift år 1", "rabatt_text": "50 % på medlemsavgiften första året (medlemskap krävs för alla kort) och 20 % introduktionsrabatt på första köpet. Samma erbjudande gäller hos vänklubben Underdog Muay Thai.", "sa_har": "Hur du visar att du jobbar på Ramboll är inte klart än.", "adress": "Åsögatan 117 (ingång på gården)", "lat": 59.3132806, "lng": 18.0759992, "webb": "https://www.bjj.se/", "kategori": "gym", "gang_m": 390}, {"formnamn": null, "status": "ja", "betyg": {"varde": 3.9, "antal": 112, "kalla": "Google", "url": "https://www.google.com/maps/place?q=place_id:ChIJMUuiPxh3X0YR7Z7KCbjQLoU"}, "fakta": "Hawaii Poké öppnade sin första restaurang på Mäster Samuelsgatan 2016 och var en av de första som serverade poké bowls i Stockholm.", "fakta_url": "https://thatsup.se/stockholm/restaurang/hawaii-poke-medborgarhuset", "citat": null, "tider": {"1": [10, 20], "2": [10, 20], "3": [10, 20], "4": [10, 20], "5": [10, 20], "6": [11, 20], "0": [11, 20]}, "pris": null, "webb": "https://hawaiipoke.se/", "rabatt_pct": 10, "id": "hawaiipoke", "namn": "Hawaii Poké Medborgarhuset", "typ": ["lunch"], "motiv": "skal", "kategori": "mat", "rabatt_kort": "−10 % med kod", "rabatt_text": "10 % rabatt till alla på Ramboll med en egen kod. Koden gäller i Hawaii Poké-appen och i självbetjäningskassan Express Kassa. De jobbar också på extra upplägg för grupper, till exempel poké buffé och catering på kontoret.", "sa_har": "Använd koden i Hawaii Poké-appen eller vid Express Kassa.", "kod": "ALOHARAMBOLL", "adress": "Folkungagatan 43", "lat": 59.3141977, "lng": 18.0722559, "gang_m": 90}, {"formnamn": null, "status": "ja", "betyg": {"varde": 4.0, "antal": 4, "kalla": "Thatsup", "url": "https://thatsup.se/stockholm/aktivitet/rock-bowl"}, "fakta": "Klassisk bowlinghall sedan 1937 mitt emot Mariatorget, med rockmusik varje dag, arkadspel, biljard och shuffleboard.", "fakta_url": "https://bowlinghallen.se/", "citat": null, "tider": {"0": [12, 24], "1": [12, 24], "2": [12, 24], "3": [12, 24], "4": [12, 24], "5": [12, 24], "6": [12, 24]}, "pris": null, "webb": "https://bowlinghallen.se/", "rabatt_pct": 25, "id": "rockbowl", "namn": "Rock & Bowl Mariatorget", "typ": ["aw"], "motiv": "pint", "kategori": "bar", "rabatt_kort": "−25 % mån–tors", "rabatt_text": "25 % stående rabatt för alla anställda på Ramboll, måndag–torsdag hela dagen.", "sa_har": "Hur du visar att du jobbar på Ramboll är inte klart än.", "adress": "Hornsgatan 54", "lat": 59.3189, "lng": 18.0625, "gang_m": 910}, {"formnamn": null, "status": "ja", "betyg": {"varde": 4.0, "antal": 1582, "kalla": "Google", "url": "https://thatsup.se/stockholm/aktivitet/ugglan-boule-bar"}, "fakta": "Sedan 1993 i en underjordisk lokal på 1 500 kvadratmeter vid Nytorget, med boule, shuffleboard, pingis och arkadspel.", "fakta_url": "https://ugglanboulebar.se/", "citat": null, "tider": {"1": [16, 23], "2": [16, 23], "3": [16, 23], "4": [16, 23], "5": [16, 25], "6": [14, 25], "0": null}, "pris": null, "webb": "https://ugglanboulebar.se/", "rabatt_pct": null, "id": "ugglan", "namn": "Ugglan Boule & Bar", "typ": ["aw"], "motiv": "pint", "kategori": "bar", "rabatt_kort": "100 kr presentkort", "rabatt_text": "Välkomsterbjudande: alla anställda på Ramboll får 100 kr i presentkort på spel, genom ett litet kort som Ugglan kommer förbi med och som kan delas ut. De har inga rabattkoder. De kan också ordna en invigning i januari.", "sa_har": "Presentkortet delas ut. Hur det går till i praktiken är inte bestämt än.", "adress": "Närkesgatan 6", "lat": 59.3119381, "lng": 18.0820876, "gang_m": 880}, {"formnamn": null, "status": "ja", "betyg": null, "fakta": null, "fakta_url": null, "citat": null, "tider": null, "pris": null, "webb": null, "rabatt_pct": 10, "id": "affinage", "namn": "Affinage och Köttkompaniet", "typ": ["butik"], "motiv": "kasse", "kategori": "butik", "rabatt_kort": "−10 % hela 2027", "rabatt_text": "10 % rabatt på hela sortimentet hos både Affinage och Köttkompaniet i Söderhallarna under hela 2027. Under sista kvartalet 2027 utvärderar vi tillsammans hur det fungerat.", "sa_har": "Uppge att du arbetar på Ramboll i samband med köpet.", "adress": "I Söderhallarna", "lat": 59.3144841, "lng": 18.0711987, "gang_m": 0}, {"id": "fotografiska", "namn": "Fotografiska Stockholm", "formnamn": null, "status": "ja", "typ": ["butik"], "motiv": "bok", "rabatt_pct": null, "rabatt_kort": "Medlemskap 599 kr", "rabatt_text": "Medlemskap för 599 kr inklusive moms ger fri entré i ett år, 15 % på mat och 10 % i butiken. Priset gäller även i januari.", "sa_har": "Teckna medlemskapet via Fotografiskas webbplats.", "adress": "Stadsgårdshamnen 22", "lat": 59.3179619, "lng": 18.0848269, "gang_m": 1120, "pris": "Medlemskap 599 kr inkl. moms", "betyg": {"varde": 4.4, "antal": 20193, "kalla": "Google", "url": "https://thatsup.co.uk/stockholm/museum/fotografiska"}, "fakta": "Öppnade 2010 i Kungl. Tullhuset.", "fakta_url": "https://stockholm.fotografiska.com/sv/besok", "citat": null, "webb": "https://stockholm.fotografiska.com", "tider": {"0": [10, 23], "1": [10, 23], "2": [10, 23], "3": [10, 23], "4": [10, 23], "5": [10, 23], "6": [10, 23]}, "kategori": "butik"}], "fragas_nu": ["Panda Dumplings", "Tabbouli", "800 Grader", "Eatnam", "Gunnarssons Specialkonditori", "Livs Söder", "Gojo"], "tillfragade": [{"namn": "Brother Tuck", "status": "ja"}, {"namn": "Hornsgatan Kvarterskrog", "status": "ja"}, {"namn": "Kvarnen", "status": "ja"}, {"namn": "Matboden Södermalm", "status": "ja"}, {"namn": "Shotluckan", "status": "ja"}, {"namn": "ZAZHA", "status": "ja"}, {"namn": "Biblioteket Live", "status": "aterkommer"}, {"namn": "Kafé Søder", "status": "aterkommer"}, {"namn": "Sjömatbaren", "status": "aterkommer"}, {"namn": "ICA Kvantum Södermalm", "status": "aterkommer"}, {"namn": "Amida", "status": "ja"}, {"namn": "Baras", "status": "vantar"}, {"namn": "Brisket & Friends", "status": "ja"}, {"namn": "Céleste", "status": "vantar"}, {"namn": "Exit Lounge", "status": "vantar"}, {"namn": "Florentine", "status": "vantar"}, {"namn": "Gondolen", "status": "vantar"}, {"namn": "Gröne Jägaren", "status": "vantar"}, {"namn": "Hirschenkeller", "status": "vantar"}, {"namn": "Hollybush", "status": "ja"}, {"namn": "Honey Honey", "status": "vantar"}, {"namn": "Invece", "status": "vantar"}, {"namn": "Kajsas Fisk", "status": "ja"}, {"namn": "Kelly's", "status": "vantar"}, {"namn": "Melanders", "status": "vantar"}, {"namn": "Nabo Hornsgatan", "status": "vantar"}, {"namn": "NOFO Wine Bar", "status": "vantar"}, {"namn": "Omnipollos Hatt", "status": "vantar"}, {"namn": "Pelikan", "status": "vantar"}, {"namn": "Restaurang Forma", "status": "ja"}, {"namn": "Retro Bar SoFo", "status": "aterkommer"}, {"namn": "Riche Fenix", "status": "vantar"}, {"namn": "Scandic Malmen", "status": "ja"}, {"namn": "Sin Ramen", "status": "ja"}, {"namn": "Snaps", "status": "vantar"}, {"namn": "The Hills", "status": "vantar"}, {"namn": "Urban Deli Nytorget", "status": "vantar"}, {"namn": "20-gruppen", "status": "vantar"}, {"namn": "Akkurat", "status": "vantar"}, {"namn": "Hallen Södermalm", "status": "vantar"}, {"namn": "Ölkemi", "status": "vantar"}, {"namn": "Folii", "status": "vantar"}, {"namn": "Debaser Strand", "status": "vantar"}, {"namn": "Rival", "status": "vantar"}, {"namn": "Pub Kloster", "status": "vantar"}, {"namn": "Morfar Ginko", "status": "vantar"}, {"namn": "Bar Europa", "status": "vantar"}, {"namn": "Restaurang Häktet", "status": "aterkommer"}, {"namn": "Molly Malone's Södermalm", "status": "vantar"}, {"namn": "Hernö Gin Bar Stockholm", "status": "ja"}, {"namn": "Triton", "status": "vantar"}, {"namn": "Café Nizza", "status": "vantar"}, {"namn": "Gazza", "status": "vantar"}, {"namn": "Brasserie Astrid", "status": "ja"}, {"namn": "Franky's Burger Söder", "status": "vantar"}, {"namn": "Fotografiska Stockholm", "status": "ja"}, {"namn": "Bistro Monello", "status": "vantar"}, {"namn": "Restaurang Maestro", "status": "vantar"}, {"namn": "Elie's Restaurang & Bar", "status": "vantar"}, {"namn": "Volta", "status": "vantar"}, {"namn": "Stockholm Stadshotell", "status": "ja"}, {"namn": "House of Shapes", "status": "ja"}, {"namn": "Moumo Climbing, Yoga & Gym", "status": "ja"}, {"namn": "Studio32", "status": "ja"}, {"namn": "F4L CrossFit SoFo (Fit4Life)", "status": "ja"}, {"namn": "Team Leites BJJ (ÅSÖ 117)", "status": "ja"}, {"namn": "Yogashala Stockholm Nytorget", "status": "aterkommer"}, {"namn": "Nest Innerhealth", "status": "aterkommer"}, {"namn": "Friskis&Svettis Skrapan", "status": "aterkommer"}, {"namn": "Hermans", "status": "ja"}, {"namn": "Söderbiljarden", "status": "vantar"}, {"namn": "Yoga Folks", "status": "ja"}, {"namn": "Dhira Yogastudio", "status": "aterkommer"}, {"namn": "Fightbox Slussen", "status": "ja"}, {"namn": "Tandea Södermalm", "status": "ja"}, {"namn": "Underdog Muay Thai", "status": "ja"}, {"namn": "YogaShakti", "status": "aterkommer"}, {"namn": "Göta Fisk", "status": "vantar"}, {"namn": "Nem Nem", "status": "vantar"}, {"namn": "Åsö Noodles", "status": "vantar"}, {"namn": "Tonari Ramen", "status": "vantar"}, {"namn": "Söderhallen Biljard", "status": "vantar"}, {"namn": "Panda Dumplings", "status": "vantar"}, {"namn": "Hawaii Poké", "status": "ja"}, {"namn": "Tabbouli", "status": "vantar"}, {"namn": "Ugglan Boule & Bar", "status": "ja"}, {"namn": "800 Grader", "status": "vantar"}, {"namn": "Kaffemissionären", "status": "aterkommer"}, {"namn": "Eatnam", "status": "vantar"}, {"namn": "Gunnarssons Specialkonditori", "status": "vantar"}, {"namn": "Livs Söder", "status": "vantar"}, {"namn": "Gojo", "status": "vantar"}, {"namn": "Rock & Bowl", "status": "ja"}, {"namn": "Affinage och Köttkompaniet", "status": "ja"}, {"namn": "Bruce Studios", "status": "aterkommer"}], "roster": [{"stalle": "SATS", "antal": 4}, {"stalle": "ZAZHA", "antal": 2}, {"stalle": "Kvarnen", "antal": 2}], "motiveringar": [{"text": "Gymmet ligger precis bredvid och är välutrustad", "namn": "Georgia L.", "stalle": null}, {"text": "Det finns några från Ramboll som redan nu går till Söderhallen Biljard AB och spelar/ umgås efter arbetet.", "namn": "Radoslaw R.", "stalle": null}, {"text": "Väldigt bra restaurang med god mat och härlig miljö.", "namn": "Emma", "stalle": "Kvarnen"}, {"text": "Zazha , ser både gott ut, och prisvärt. Asiatisk mat är både gott och nyttigt. Orkidé hette restaurangen här förut på samma ställe. Det var vår favoritrestaurang när Ramboll var på Kapellgränd. Det ser ut att kunna bli vår nya favorit!", "namn": "Hans S.", "stalle": "ZAZHA"}, {"text": "Jag och flera andra kollegor brukar spela biljard varannan vecka, det vore bra att försöka ha en rabatt på nåt biljardställe i området", "namn": "Emanuele G.", "stalle": null}, {"text": "Moumo", "namn": null, "stalle": null}, {"text": "Har ingen åsikt om ngt ställe som ska frågas en gång till/få ännu mer rabatt. Glad för det som erbjuds! Men vill klart ha rabatt på fler restauranger :)", "namn": null, "stalle": null}, {"text": "Trevligt ställe med inte bara klättring utan morgonyoya & gym etc.", "namn": null, "stalle": null}, {"text": "Moumo, riktigt trevligt klättringsställe väldigt nära kontoret!", "namn": null, "stalle": null}], "antal_forslag": 20, "antal_prenumeranter": 17, "fragas_nu_datum": "2026-11-14", "svar_forsta_dygnet": 10, "traning_fragade": ["Inbalance Yoga Mariatorget", "Ester Adèle", "Yogena Södermalm (Iyengaryoga)", "Studio Orm Pilates", "Nordic Wellness Hornsgatan", "Friskis&Svettis Ringen", "Friskis&Svettis Skanstull", "Fitness24Seven Skanstull", "STC Södermalm Vintertullstorget", "Hammarby Boxning", "CantagaloBJJ", "Stockholms Krav Maga Klubb", "S.M.A.C. Sweden Martial Arts Center", "CrossFit Södermalm", "Chicago Swing Dance Studio", "iDance Studio Söder", "Elite Rehab", "Naprapatiska Institutet Södermalm", "STHLM Sauna Södermalm"], "forsta_rundan_antal": 40, "nej": ["Clas Ohlson", "Södra Teatern", "Viet Kitchen", "Willys", "Fysiopraktiken"]}</script>
+
+<header class="band">
+  <div class="bubbles" id="bubbles" aria-hidden="true"></div>
+  <div class="wrap">
+    <div>
+      <div class="eyebrow">Kamratföreningen · Rambolls personalklubb i Stockholm</div>
+      <h1>Stammiskollen <span>Söderhallarna</span></h1>
+      <p class="lead">I slutet av januari flyttar vi in i Söderhallarna. Vid förra kontoret hade vi våra stammisställen, nu väljer vi nya. Kamratföreningen frågar lunchställen, caféer, gym, yogastudior och butiker på Söder om förmåner för oss. <strong id="leadCount">Sju har redan sagt ja till rabatt.</strong> Rösta på vilket ställe vi ska fråga lite extra: ännu bättre villkor, eller att de ordnar något för oss.</p>
+      <div class="stats">
+        <div class="stat"><b class="num" id="sJa">7</b><span>har sagt ja</span></div>
+        <div class="stat"><b class="num" id="sWait">4</b><span>återkommer</span></div>
+        <div class="stat"><b class="num" id="sAsked">50</b><span>tillfrågade</span></div>
+        <div class="stat"><b class="num" id="sVotes">0</b><span>röster</span></div>
+      </div>
+      <div class="ctas">
+        <a class="btn btn-primary" id="ctaVote" href="#rosta">Rösta: vem frågar vi extra?</a>
+        <a class="btn btn-ghost" id="ctaTip" target="_blank" rel="noopener">Tipsa om ett ställe ↗</a>
+      </div>
+    </div>
+    <figure class="radar" style="margin:0">
+      <div class="radar-box">
+        <svg id="radar" viewBox="0 0 460 460" role="img" aria-label="Karta över ställena runt Söderhallarna, med norr uppåt"></svg>
+        <button class="zoom-btn" id="radarZoom" type="button" aria-label="Visa kartan i helskärm med alla namn"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 21 21M10.5 7.5v6M7.5 10.5h6"/></svg><span>Alla namn</span></button>
+      </div>
+      <figcaption><span><i class="sw" style="background:#3CB9EC"></i>Mat</span><span><i class="sw" style="background:#45C98E"></i>Träning</span><span><i class="sw" style="background:#F2B233"></i>Café och bar</span><span><i class="sw" style="background:#EE7FB0"></i>Butik</span><span>Större boll = fler röster</span><span>Bågen = rabattens storlek, hel ring 30 %</span><span>Ihålig = återkommer</span><span>Namn visas för ledaren i varje kategori</span></figcaption>
+    </figure>
+  </div>
+</header>
+
+<div class="radar-modal" id="radarModal" hidden role="dialog" aria-modal="true" aria-label="Kartan i helskärm">
+  <div class="rm-inner">
+    <div class="rm-head"><b>Alla ställen runt Söderhallarna</b><button class="rm-close" id="radarClose" type="button">Stäng <span aria-hidden="true">✕</span></button></div>
+    <svg id="radarFull" viewBox="0 0 460 460" role="img" aria-label="Kartan i stort format med alla namn"></svg>
+    <p class="rm-cap">Norr är uppåt och avståndet räknas från Söderhallarna. Större boll = fler röster, bågen = rabattens storlek (hel ring 30 %), ihålig = återkommer. Klicka på ett ställe för att se kortet.</p>
+  </div>
+</div>
+<nav class="rail" aria-label="Filter">
+  <div class="wrap">
+    <div class="chips" id="chips" role="group" aria-label="Kategori"></div>
+    <div class="tools">
+      <select id="sort" aria-label="Sortera">
+        <option value="rabatt">Störst rabatt</option>
+        <option value="nara">Närmast först</option>
+        <option value="betyg">Bäst betyg</option>
+      </select>
+      <input type="search" id="q" placeholder="Sök ställe" aria-label="Sök ställe">
+    </div>
+  </div>
+</nav>
+
+<main>
+  <section id="stallen">
+    <div class="wrap">
+      <div class="sec-head">
+        <div>
+          <h2>Ställena</h2>
+          <p>Visa att du jobbar på Ramboll, om inget annat står. Rabatterna gäller enligt ställenas egna besked och kan ändras.</p>
+          <div class="dl">Hela listan att skriva ut: <a href="stallen.pdf" target="_blank" rel="noopener">PDF ↗</a></div>
+        </div>
+        <button class="btn btn-line random" id="randomBtn" type="button">Vart ska vi idag? Slumpa</button>
+      </div>
+      <div id="grid"></div>
+      <p class="empty" id="noHits" hidden>Inga ställen matchar filtret. Prova en annan kategori eller ett annat sökord.</p>
+    </div>
+  </section>
+
+  <section id="rosta" style="background:var(--mist)">
+    <div class="wrap vote-wrap">
+      <div class="panel">
+        <div class="eyebrow" style="color:var(--blue)">Omröstning</div>
+        <h2 style="font-size:clamp(26px,3.6vw,36px);font-weight:900;color:var(--navy);margin-top:6px">Vem ska vi fråga lite extra?</h2>
+        <p>Kamratföreningen går tillbaka till ställena som får flest röster och frågar om ännu bättre erbjudanden, eller om de vill ordna något för oss, som ett gemensamt träningspass, en teamlunch eller en AW. Din röst avgör var vi lägger krutet.</p>
+        <ol class="steps">
+          <li>Skriv ditt namn. Det används bara för att varje person räknas en gång.</li>
+          <li>Välj ställe och skriv gärna varför, och vad du skulle vilja att de ordnar.</li>
+          <li>Välj om ditt namn får synas bredvid motiveringen eller om du vill vara anonym.</li>
+        </ol>
+        <a class="btn btn-primary" id="voteBtn" target="_blank" rel="noopener">Rösta i formuläret ↗</a>
+        <p style="font-size:13px;color:var(--muted);margin-top:12px">Tar under en minut. Du kan också rösta direkt från ett ställes kort. Röst nummer två från samma namn ersätter den första.</p>
+      </div>
+      <div class="panel">
+        <div class="sec-head" style="margin-bottom:14px">
+          <div>
+            <h3 style="font-size:20px;font-weight:900">Ställningen</h3>
+            <p id="voteMeta" style="font-size:14px">Räknas varje fredag.</p>
+          </div>
+        </div>
+        <div class="bars" id="bars"></div>
+        <div class="reasons" id="reasons"></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="siffror">
+    <div class="wrap">
+      <div class="sec-head"><div><h2>Spaningen</h2><p>Vilka som leder i varje kategori och lite kuriosa från kvarteret. Uppdateras varje fredag.</p></div></div>
+      <div class="leaders" id="leaders"></div>
+      <div class="spa-grid">
+        <div><h3 class="spa-h">Visste du att …</h3><div class="facts" id="facts"></div><button class="btn btn-line" type="button" id="factMore" style="margin-top:12px">Visa fler</button></div>
+      </div>
+      <h3 class="spa-h" style="margin-top:32px">Siffrorna</h3>
+      <div class="figures" id="figures"></div>
+    </div>
+  </section>
+
+  <style>
+#vilja .vl{display:grid;gap:12px;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));margin-top:8px}
+#vilja .vk{background:var(--paper,#fff);border-radius:14px;padding:14px 16px;box-shadow:0 1px 3px rgba(0,0,0,.08)}
+#vilja .vk h3{margin:0 0 6px;font-size:1.05rem}
+#vilja .vk p{margin:0 0 6px}
+#vilja .vk .kt{font-size:.92rem;opacity:.85;overflow-wrap:anywhere}
+</style>
+<section id="vilja">
+<div class="wrap">
+<div class="sec-head"><div><h2>De vill prata med oss</h2><p>Ställen som har hört av sig och vill ha kontakt, men som ingen hos oss har följt upp än. Vill du ta tag i något? Mejla dem gärna direkt och säg att du är från Ramboll i Söderhallarna. Uppdaterad 16 december 2026.</p></div></div>
+<div class="vl">
+<div class="vk"><h3>ZAZHA</h3><p>Ger redan 10 % via Pong-appen. Vill gärna träffa någon av oss och berätta mer om vad de kan erbjuda.</p><p class="kt">info@zazha.se</p></div>
+<div class="vk"><h3>Kafé Søder</h3><p>Har beställt ett kort till oss med erbjudande på både lunch och AW. Villkoren är inte klara. De hör av sig när korten finns.</p><p class="kt">info@kafesoder.com</p></div>
+<div class="vk"><h3>Retro Bar SoFo</h3><p>Öppna för samarbete och vill ha en dialog. Har AW-priser på öl, vin, cava och mat på vardagar, troligen fram till klockan 19. Vi har bett dem bekräfta.</p><p class="kt">sofo@retrobar.se</p></div>
+<div class="vk"><h3>Dhira yogastudio</h3><p>Välkomnar oss till studion och vill prata om vad vi behöver och förväntar oss. Kan nog ge rabatt på kurser.</p><p class="kt">info@dhirayoga.se</p></div>
+</div>
+</div>
+</section>
+
+<section id="fragade" style="background:var(--mist)">
+    <div class="wrap">
+      <div class="sec-head"><div><h2>Vi har frågat</h2><p id="askedLead">Restauranger, barer och butiker runt Medborgarplatsen.</p></div></div>
+      <div class="legend"><span><span class="pill ja">Ja</span> har gett rabatt</span><span><span class="pill aterkommer">Återkommer</span> svar på väg</span><span><span class="pill vantar">Väntar</span> inget svar än</span></div>
+      <div class="asked" id="asked"></div>
+    </div>
+  </section>
+
+  <section id="tipsa">
+    <div class="wrap">
+      <div class="sec-head"><div><h2>Tipsa oss</h2><p>Allt görs i samma korta formulär.</p></div></div>
+      <div class="tipgrid">
+        <div class="tip">
+          <h3>Vilka ska vi fråga?</h3>
+          <p>Nära eller långt bort, högt och lågt: frisören, cykelverkstaden, lunchstället du alltid går till. Vi har redan frågat ICA, och SATS har lovat minst 30 procent. Skriv ditt tips så frågar vi.</p>
+          <a class="btn btn-primary" id="tipBtn" target="_blank" rel="noopener">Tipsa om ställen ↗</a>
+        </div>
+        <div class="tip">
+          <h3>Övriga förslag</h3>
+          <p>Idéer om träningspass, teamluncher, prova-på eller något annat Kamratföreningen borde ordna? Skriv det i rutan för övriga förslag.</p>
+          <a class="btn btn-line" id="ideaBtn" target="_blank" rel="noopener">Lämna ett förslag ↗</a>
+        </div>
+        <div class="tip">
+          <h3>Få nyheterna</h3>
+          <p>Ett kort mejl högst en gång i veckan med nya rabatter och ställningen i omröstningen. Kryssa i ja och fyll i din e-post i formuläret.</p>
+          <a class="btn btn-line" id="subBtn" target="_blank" rel="noopener">Anmäl mig ↗</a>
+        </div>
+      </div>
+    </div>
+  </section>
+  <section id="ansvar" style="padding-top:0">
+    <div class="wrap">
+      <div class="tip">
+        <h3>Ta över kontakten med ställena</h3>
+        <p>Den som sköter kontakten med ställena tar inte emot samtal när de ringer. Vill någon ta över förhandlingarna och dialogerna med ställena får hen säga till och ta så mycket hen vill, lite eller mycket, utan förpliktelser. Allt är bonus.</p>
+      </div>
+    </div>
+  </section>
+  <section id="ai" style="background:var(--band);color:#FFFFFF">
+    <div class="wrap ai-wrap">
+      <div>
+        <div class="eyebrow" style="color:#9BDAF3">Bakom sidan</div>
+        <h2 style="font-size:clamp(26px,3.6vw,36px);font-weight:900;margin-top:6px;color:#FFFFFF">Den här sidan är byggd med AI</h2>
+        <p style="color:#B9D6EA;max-width:34em">Ramboll Management Consulting har tagit fram Stammiskollen med AI: rundfrågan till ställena, sammanställningen, kartan och veckouppdateringarna. Samma sätt att arbeta går att använda i uppdrag och i sälj. Vill du ha AI-stöd i något du jobbar med? Skicka en rad så tar vi ett förutsättningslöst samtal.</p>
+        <p style="color:#B9D6EA;font-size:14px">Mejlet går till <span class="num" style="user-select:all;color:#FFFFFF;font-weight:700">henrik.wirehn@ramboll.com</span> på RMC.</p>
+      </div>
+      <form class="ai-form" id="aiForm" novalidate>
+        <label for="aiName">Ditt namn<input id="aiName" type="text" autocomplete="name"></label>
+        <p class="ai-note" style="margin-top:-4px">Det räcker att skriva ditt namn. Telefon och mejladress behövs inte.</p>
+        <label for="aiText">Ditt mejl (ändra fritt)<textarea id="aiText" rows="7"></textarea></label>
+        <div class="ai-btns">
+          <a class="btn btn-primary" id="aiMail" href="#">Skicka mejlet ↗</a>
+          <button class="btn btn-ghost" type="button" id="aiCopy">Kopiera texten</button>
+        </div>
+        <p class="ai-note" id="aiNote">Öppnas inte ditt mejlprogram? Kopiera texten och skicka den till adressen ovan.</p>
+      </form>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>Stammiskollen Söderhallarna · Kamratföreningen, Rambolls personalklubb. Sidan uppdateras varje fredag.</span>
+    <span id="updated" class="num"></span>
+  </div>
+</footer>
+
+<script>
+(function(){
+  var D = JSON.parse(document.getElementById('rk-data').textContent);
+  var O = D.origin;
+  var FORM = D.formular;
+  var $ = function(s){return document.querySelector(s)};
+  function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
+  function fmtInt(n){return Number(n).toLocaleString('sv-SE')}
+  function fmtDec(n){return Number(n).toLocaleString('sv-SE',{minimumFractionDigits:1,maximumFractionDigits:1})}
+  function voteUrl(name){return FORM + (name ? ('?usp=pp_url&' + D.formular_rost_falt + '=' + encodeURIComponent(name)) : '')}
+  function dirUrl(p){return 'https://www.google.com/maps/dir/?api=1&travelmode=walking&origin=' + encodeURIComponent('Söderhallarna, Medborgarplatsen 3, Stockholm') + '&destination=' + encodeURIComponent((p.adress.indexOf('I Söderhallarna')===0?'Söderhallarna, Medborgarplatsen 3':p.namn+', '+p.adress) + ', Stockholm')}
+  ['ctaTip','tipBtn','ideaBtn','subBtn','voteBtn'].forEach(function(id){ $('#'+id).href = FORM; });
+
+  /* Distance & bearing */
+  function geo(p){
+    var R=6371000, r=Math.PI/180;
+    var dLat=(p.lat-O.lat)*r, dLng=(p.lng-O.lng)*r;
+    var a=Math.sin(dLat/2)*Math.sin(dLat/2)+Math.cos(O.lat*r)*Math.cos(p.lat*r)*Math.sin(dLng/2)*Math.sin(dLng/2);
+    var dist=2*R*Math.asin(Math.sqrt(a));
+    var dx=dLng*Math.cos(O.lat*r)*R, dy=dLat*R;
+    return {dist:dist, dx:dx, dy:dy};
+  }
+  function walkText(m){
+    if(!m) return '<b>I huset</b>';
+    var min=Math.max(1,Math.round(m/80));
+    var mt = m>=1000 ? fmtDec(m/1000)+' km' : (Math.round(m/10)*10)+' m';
+    return '<b class="num">'+min+' min</b> <span class="num">· '+mt+'</span>';
+  }
+
+  /* Opening hours, Stockholm time */
+  function nowSthlm(){
+    var parts=new Intl.DateTimeFormat('en-GB',{timeZone:'Europe/Stockholm',weekday:'short',hour:'2-digit',minute:'2-digit',hour12:false}).formatToParts(new Date());
+    var o={}; parts.forEach(function(x){o[x.type]=x.value});
+    var wd={Sun:0,Mon:1,Tue:2,Wed:3,Thu:4,Fri:5,Sat:6}[o.weekday];
+    return {d:wd, t:(+o.hour%24)+(+o.minute)/60};
+  }
+  function hh(x){x=x%24;var h=Math.floor(x),m=Math.round((x-h)*60);return (h<10?'0':'')+h+(m?'.'+(m<10?'0':'')+m:'')}
+  function todayHours(p){
+    if(!p.tider) return null;
+    var n=nowSthlm(), t=p.tider[n.d];
+    if(!t) return {open:false, txt:'Stängt idag'};
+    return {open:true, txt:'Idag '+hh(t[0])+(t[1]==null?'':'–'+hh(t[1]))};
+  }
+
+  /* Illustrations: simple line motifs, one per kind of place */
+  var M={
+    pint:'<path d="M38 22h44l-6 84a6 6 0 0 1-6 6H50a6 6 0 0 1-6-6z"/><path d="M40 40h40"/><path d="M48 30c2-6 10-8 12-2 3-6 12-5 13 1"/><path d="M52 60v34M64 60v34"/>',
+    skal:'<path d="M22 62h76a38 30 0 0 1-76 0z"/><path d="M40 92h40"/><path d="M60 22l18 34M76 18l8 38"/><path d="M38 52c6-6 12-6 18 0s12 6 18 0"/>',
+    kvarn:'<path d="M60 58l-14 54h28z"/><circle cx="60" cy="52" r="5"/><path d="M60 52L34 16l-8 8zM60 52l36-26 8 8zM60 52l26 36-8 8zM60 52l-36 26-8-8z"/>',
+    shot:'<path d="M40 40h40l-6 60H46z"/><path d="M42 58h36"/><path d="M60 34c-6-8-2-16 4-20 0 8 8 10 4 20"/><circle cx="54" cy="72" r="2"/><circle cx="64" cy="82" r="2"/>',
+    hantel:'<path d="M34 60h52"/><rect x="18" y="42" width="12" height="36" rx="3"/><rect x="90" y="42" width="12" height="36" rx="3"/><rect x="8" y="50" width="10" height="20" rx="3"/><rect x="102" y="50" width="10" height="20" rx="3"/>',
+    gaffel:'<path d="M40 16v30a10 10 0 0 0 20 0V16M50 16v26M50 56v50"/><path d="M80 16c-10 8-10 34 0 40v50"/>',
+    glas:'<path d="M42 18h36c0 30-6 44-18 46-12-2-18-16-18-46z"/><path d="M60 64v34M44 102h32"/><path d="M45 36h30"/>',
+    bok:'<path d="M60 30c-12-8-28-8-40-4v70c12-4 28-4 40 4 12-8 28-8 40-4V26c-12-4-28-4-40 4z"/><path d="M60 30v70"/><path d="M30 44h20M30 56h20M70 44h20M70 56h20"/>',
+    fisk:'<path d="M18 60c16-22 48-24 70 0-22 24-54 22-70 0z"/><path d="M88 60l20-16v32z"/><circle cx="36" cy="56" r="3"/><path d="M52 50c4 6 4 14 0 20"/>',
+    kasse:'<path d="M26 44h68l-6 60H32z"/><path d="M44 44V34a16 16 0 0 1 32 0v10"/><path d="M40 64h40"/>'
+  };
+  function motif(k){return '<svg class="motif" viewBox="0 0 120 120" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+(M[k]||M.gaffel)+'</svg>'}
+  function pattern(i){
+    var s='<svg class="pattern" viewBox="0 0 300 132" preserveAspectRatio="none" aria-hidden="true">';
+    for(var r=0;r<5;r++) s+='<circle cx="'+(-20+i*17%60)+'" cy="132" r="'+(40+r*34)+'" fill="none" stroke="var(--sky)" stroke-width="1.5"/>';
+    return s+'</svg>';
+  }
+
+  function stars(b){
+    if(!b) return '<span class="stars" style="color:var(--muted)">Inga betyg än</span>';
+    var full=Math.round(b.varde), s='';
+    for(var i=1;i<=5;i++) s+= i<=full?'★':'☆';
+    return '<span class="stars"><i aria-hidden="true">'+s+'</i><b class="num">'+fmtDec(b.varde)+'</b> <a href="'+esc(b.url)+'" target="_blank" rel="noopener" class="num">'+fmtInt(b.antal)+' omdömen, '+esc(b.kalla)+'</a></span>';
+  }
+
+  var P = D.stallen.map(function(p,i){ var g=geo(p); p._g=g; p._i=i; return p; });
+  var CATS=[['alla','Alla'],['aw','After work'],['lunch','Lunch'],['middag','Middag'],['traning','Träning'],['butik','Butik']];
+  var GROUPS=CATS.slice(1);
+  function inCat(p,c){ if(c==='alla') return true; if(c==='traning') return p.kategori==='gym'; if(c==='butik') return p.kategori==='butik'||p.typ.indexOf('butik')>-1; return p.typ.indexOf(c)>-1 && p.kategori!=='gym'; }
+  var state={cat:'alla', sort:'rabatt', q:''};
+  try{ var saved=JSON.parse(localStorage.getItem('rk-filter2')||'null'); if(saved){state.cat=saved.cat||'alla'; state.sort=saved.sort||'rabatt';} }catch(e){}
+  $('#sort').value=state.sort;
+
+  function renderChips(){
+    $('#chips').innerHTML = CATS.map(function(c){
+      var n=P.filter(function(p){return inCat(p,c[0])}).length;
+      return '<button type="button" class="chip" data-c="'+c[0]+'" aria-pressed="'+(state.cat===c[0])+'">'+(state.cat===c[0]?'✓ ':'')+c[1]+'<span class="c num">'+n+'</span></button>';
+    }).join('');
+  }
+
+  function card(p,dup){
+    var st=todayHours(p);
+    var badge = p.status==='ja' ? '<div class="badge'+(p.rabatt_kort.length>8?' small':'')+'">'+esc(p.rabatt_kort)+'</div>' : '<div class="badge small wait">'+esc(p.rabatt_kort)+'</div>';
+    var pill = p.status==='ja' ? '<span class="pill ja">Rabatt klar</span>' : '<span class="pill aterkommer">Återkommer</span>';
+    var how = p.sa_har ? '<div class="how"><b>Så får du rabatten</b>'+esc(p.sa_har)+(p.kod?'<div class="code"><kbd>'+esc(p.kod)+'</kbd><button class="mini" type="button" data-copy="'+esc(p.kod)+'">Kopiera koden</button></div>':'')+'</div>' : '';
+    var fact = p.fakta ? '<p class="fact" style="margin:0">'+esc(p.fakta)+' <a href="'+esc(p.fakta_url)+'" target="_blank" rel="noopener">Källa</a></p>' : '';
+    var cit = ''; /* recensionscitat borttagna [H 261104 20.50] */
+    var meta = '<div class="meta"><span>'+walkText(p.gang_m)+'</span>'+(st?'<span class="open '+(st.open?'y':'n')+'">'+esc(st.txt)+'</span>':'')+'<span>'+esc(p.adress)+'</span></div>';
+    var extra = (p.pris?'<div class="meta"><span>'+esc(p.pris)+'</span>'+(p.alder?'<span>Ålder '+esc(p.alder)+'</span>':'')+'</div>':'');
+    var links = '<div class="links">'+(p.status==='ja'?'<a class="vote" href="'+esc(voteUrl(p.formnamn||'Annat ställe'))+'" target="_blank" rel="noopener">Rösta på '+esc(p.namn.split(' ')[0]==='SATS'?'SATS':p.namn)+' ↗</a>':'')+
+      '<a href="'+esc(p.webb)+'" target="_blank" rel="noopener">Webbplats ↗</a><a href="'+esc(dirUrl(p))+'" target="_blank" rel="noopener">Vägbeskrivning ↗</a></div>'+(p.status==='ja'&&!p.formnamn?'<p class="votenote">I formuläret är Annat ställe förvalt. Skriv '+esc(p.namn)+' i motiveringen så räknas rösten.</p>':'');
+    var KN={bar:'Café och bar',mat:'Mat',gym:'Träning',butik:'Butik'};
+    return '<article class="card k-'+esc(p.kategori)+'"'+(dup?'':' id="'+esc(p.id)+'"')+'><div class="art">'+pattern(p._i)+motif(p.motiv)+badge+'</div><div class="body"><div class="title-row"><div><div class="kat">'+(KN[p.kategori]||'')+'</div><h3>'+esc(p.namn)+'</h3></div>'+pill+'</div>'+stars(p.betyg)+meta+'<p class="deal" style="margin:0">'+esc(p.rabatt_text)+'</p>'+how+extra+fact+cit+links+'</div></article>';
+  }
+
+  function sorter(a,b){
+    if(a.status!==b.status) return a.status==='ja'?-1:1;
+    if(state.sort==='rabatt') return (b.rabatt_pct||0)-(a.rabatt_pct||0) || a.gang_m-b.gang_m;
+    if(state.sort==='betyg') return ((b.betyg&&b.betyg.varde)||0)-((a.betyg&&a.betyg.varde)||0) || a.gang_m-b.gang_m;
+    return a.gang_m-b.gang_m;
+  }
+  function render(){
+    renderChips();
+    var seen={}, html='', total=0;
+    var groups = state.cat==='alla' ? GROUPS : GROUPS.filter(function(g){return g[0]===state.cat});
+    groups.forEach(function(g){
+      var list=P.filter(function(p){
+        if(!inCat(p,g[0])) return false;
+        if(state.q && (p.namn+' '+p.adress).toLowerCase().indexOf(state.q)<0) return false;
+        return true;
+      }).sort(sorter);
+      if(!list.length) return;
+      total+=list.length;
+      html+='<h3 class="grp">'+esc(g[1])+'<span class="num">'+list.length+'</span></h3><div class="grid">'+list.map(function(p){var d=!!seen[p.id]; seen[p.id]=true; return card(p,d);}).join('')+'</div>';
+    });
+    $('#grid').innerHTML=html;
+    $('#noHits').hidden = total>0;
+    try{localStorage.setItem('rk-filter2',JSON.stringify({cat:state.cat,sort:state.sort}))}catch(e){}
+  }
+
+  $('#chips').addEventListener('click',function(e){var b=e.target.closest('.chip'); if(!b) return; state.cat=b.dataset.c; render();});
+  $('#sort').addEventListener('change',function(e){state.sort=e.target.value; render();});
+  $('#q').addEventListener('input',function(e){state.q=e.target.value.trim().toLowerCase(); render();});
+  document.addEventListener('click',function(e){
+    var c=e.target.closest('[data-copy]'); if(!c) return;
+    var t=c.dataset.copy;
+    function done(){c.textContent='Kopierad'; setTimeout(function(){c.textContent='Kopiera koden'},1600)}
+    try{ navigator.clipboard.writeText(t).then(done,function(){sel(c)}); }catch(err){ sel(c); }
+    function sel(btn){var k=btn.parentNode.querySelector('kbd'); var r=document.createRange(); r.selectNodeContents(k); var s=getSelection(); s.removeAllRanges(); s.addRange(r); btn.textContent='Markerad, kopiera själv';}
+  });
+  function flash(id){
+    var el=document.getElementById(id); if(!el){ state.cat='alla'; state.q=''; $('#q').value=''; render(); el=document.getElementById(id); }
+    if(!el) return;
+    el.scrollIntoView({behavior:'smooth',block:'center'});
+    el.classList.add('flash'); setTimeout(function(){el.classList.remove('flash')},2200);
+  }
+  $('#randomBtn').addEventListener('click',function(){
+    var pool=P.filter(function(p){return p.status==='ja' && p.typ.indexOf('gym')<0});
+    var p=pool[Math.floor(Math.random()*pool.length)];
+    this.textContent='Idag: '+p.namn+'. Slumpa igen';
+    flash(p.id);
+  });
+
+  /* Radar: true bearing from Söderhallarna, colour = kind, size = votes, arc = discount */
+  var VOTES={}; (D.roster||[]).forEach(function(r){var k=r.stalle||r.namn; VOTES[k]=(VOTES[k]||0)+r.antal});
+  /* Leaders per category get a name on the compact map; the zoom view names everyone */
+  var LEAD={};
+  ['bar','mat','gym','butik'].forEach(function(k){
+    var J=P.filter(function(p){return p.kategori===k && p.status==='ja'});
+    J.sort(function(a,b){
+      var va=VOTES[a.formnamn||a.namn]||0, vb=VOTES[b.formnamn||b.namn]||0;
+      return vb-va || (b.rabatt_pct||0)-(a.rabatt_pct||0) || ((b.betyg&&b.betyg.varde)||0)-((a.betyg&&a.betyg.varde)||0);
+    });
+    if(J[0]) LEAD[J[0].id]=true;
+  });
+  function drawRadar(svg, full){
+    var C=230, MAX=1500, R=196, F='Nunito Sans, sans-serif';
+    var COL={bar:'#F2B233',mat:'#3CB9EC',gym:'#45C98E',butik:'#EE7FB0'};
+    function sc(m){return 30+Math.pow(Math.min(m,MAX)/MAX, full?0.4:0.5)*(R-30)}
+    function f(n){return n.toFixed(1)}
+    var s='';
+    [[150,'150 m'],[500,'500 m'],[1000,'1 km'],[1500,'1,5 km']].forEach(function(r){
+      var rr=sc(r[0]);
+      s+='<circle cx="'+C+'" cy="'+C+'" r="'+f(rr)+'" fill="none" stroke="#9BDAF3" stroke-opacity=".28" stroke-dasharray="3 6"/>'+
+         '<text x="'+f(C+rr*0.71+4)+'" y="'+f(C+rr*0.71+12)+'" font-size="10.5" fill="#93B6D2" font-family="'+F+'">'+r[1]+'</text>';
+    });
+    s+='<line x1="'+C+'" y1="'+(C-R-4)+'" x2="'+C+'" y2="'+(C+R+4)+'" stroke="#9BDAF3" stroke-opacity=".14"/>'+
+       '<line x1="'+(C-R-4)+'" y1="'+C+'" x2="'+(C+R+4)+'" y2="'+C+'" stroke="#9BDAF3" stroke-opacity=".14"/>';
+    [['N',C,C-R-10],['S',C,C+R+22],['Ö',C+R+16,C+5],['V',C-R-16,C+5]].forEach(function(k){
+      s+='<text x="'+k[1]+'" y="'+k[2]+'" text-anchor="middle" font-size="13" font-weight="800" fill="#B9D6EA" font-family="Nunito, sans-serif">'+k[0]+'</text>';
+    });
+    var boxes=[[C-48,C+38,96,16],[C-9,C-9,18,18]];
+    function free(b){
+      if(b[0]<4||b[0]+b[2]>456||b[1]<4||b[1]+b[3]>456) return false;
+      for(var i=0;i<boxes.length;i++){var o=boxes[i]; if(b[0]<o[0]+o[2]&&b[0]+b[2]>o[0]&&b[1]<o[1]+o[3]&&b[1]+b[3]>o[1]) return false;}
+      return true;
+    }
+    var house=0, dots='', labels='';
+    var pts=P.map(function(p){
+      var g=p._g, x, y;
+      if(g.dist<40){ var a=(200+house*70)*Math.PI/180; house++; x=C+Math.cos(a)*26; y=C+Math.sin(a)*26; }
+      else { var rr=sc(g.dist); x=C+g.dx/g.dist*rr; y=C-g.dy/g.dist*rr; }
+      var v=(VOTES[p.formnamn||p.namn]||0);
+      return {p:p,x:x,y:y,v:v,r:Math.min(26,6+4*Math.sqrt(v))};
+    });
+    pts.forEach(function(o){ boxes.push([o.x-o.r-5,o.y-o.r-5,2*o.r+10,2*o.r+10]); });
+    pts.sort(function(a,b){return (LEAD[b.p.id]?1:0)-(LEAD[a.p.id]?1:0) || (a.p.status==='ja'?0:1)-(b.p.status==='ja'?0:1) || b.v-a.v});
+    pts.forEach(function(o){
+      var p=o.p, x=o.x, y=o.y, r=o.r, v=o.v, col=COL[p.kategori]||'#3CB9EC', ja=p.status==='ja', lead=!!LEAD[p.id];
+      var g='<g class="dot" data-id="'+p.id+'" style="cursor:pointer" tabindex="0" role="button" aria-label="'+esc(p.namn)+(ja?', '+esc(p.rabatt_kort):', återkommer')+(v?', '+v+' röster':'')+(lead?', leder i sin kategori':'')+'">';
+      if(lead && !full) g+='<circle cx="'+f(x)+'" cy="'+f(y)+'" r="'+f(r+10)+'" fill="'+col+'" fill-opacity=".18"/>';
+      if(ja && p.rabatt_pct){
+        var ar=r+4.5, frac=Math.min(p.rabatt_pct,30)/30;
+        g+='<circle cx="'+f(x)+'" cy="'+f(y)+'" r="'+f(ar)+'" fill="none" stroke="#FFFFFF" stroke-opacity=".16" stroke-width="3"/>';
+        if(frac>=0.999) g+='<circle cx="'+f(x)+'" cy="'+f(y)+'" r="'+f(ar)+'" fill="none" stroke="'+col+'" stroke-width="3"/>';
+        else { var e=-Math.PI/2+frac*2*Math.PI;
+          g+='<path d="M'+f(x)+' '+f(y-ar)+' A'+f(ar)+' '+f(ar)+' 0 '+(frac>0.5?1:0)+' 1 '+f(x+ar*Math.cos(e))+' '+f(y+ar*Math.sin(e))+'" fill="none" stroke="'+col+'" stroke-width="3" stroke-linecap="round"/>'; }
+      }
+      g+= ja ? '<circle cx="'+f(x)+'" cy="'+f(y)+'" r="'+f(r)+'" fill="'+col+'" stroke="#031127" stroke-width="1.5"/>'
+             : '<circle cx="'+f(x)+'" cy="'+f(y)+'" r="'+f(r)+'" fill="#05326E" stroke="'+col+'" stroke-width="2" stroke-dasharray="3 2.5"/>';
+      if(v) g+='<text x="'+f(x)+'" y="'+f(y+4)+'" text-anchor="middle" font-size="11" font-weight="800" fill="#031127" font-family="'+F+'">'+v+'</text>';
+      dots+=g+'</g>';
+      if(!full && !lead) return;
+      var nm=p.namn.replace(' Kvarterskrog','').replace(' Södermalm','').replace(' Kvantum','').replace(' SoFo','').replace(' Live','');
+      var t2= ja ? (p.rabatt_pct ? '−'+p.rabatt_pct+' %' : '') : 'återkommer';
+      if(lead && !full) t2=(v? v+(v===1?' röst':' röster')+' · ' : '')+(p.rabatt_pct?'−'+p.rabatt_pct+' %':'');
+      var fs=full?11:12.5, w=Math.max(nm.length*(fs*0.6),t2.length*6.3)+4, h=t2?27:14, gap=r+(ja&&p.rabatt_pct?9:6);
+      var cand=[[x+gap,y-h/2,'start'],[x-gap-w,y-h/2,'end'],[x-w/2,y+gap,'middle'],[x-w/2,y-gap-h,'middle']];
+      [18,-18,32,-32,48,-48,64,-64,80,-80].forEach(function(dy){
+        var ex=Math.abs(dy)>=32?14:0;
+        cand.push([x+gap+ex,y-h/2+dy,'start']); cand.push([x-gap-ex-w,y-h/2+dy,'end']);
+      });
+      var pick=null;
+      for(var i=0;i<cand.length;i++){ if(free([cand[i][0]-2,cand[i][1]-2,w+4,h+4])){pick=cand[i];break;} }
+      if(!pick){ var best=1e9; cand.forEach(function(c){ var ov=0, bb=[c[0],c[1],w,h];
+          if(bb[0]<4||bb[0]+w>456||bb[1]<4||bb[1]+h>456) ov+=5000;
+          boxes.forEach(function(o){ var ix=Math.min(bb[0]+w,o[0]+o[2])-Math.max(bb[0],o[0]), iy=Math.min(bb[1]+h,o[1]+o[3])-Math.max(bb[1],o[1]); if(ix>0&&iy>0) ov+=ix*iy; });
+          if(ov<best){best=ov;pick=c;} }); }
+      boxes.push([pick[0],pick[1],w,h]);
+      var ly=pick[1]+h/2;
+      if(Math.abs(ly-y)>=28){ var lx=pick[2]==='start'?pick[0]-3:pick[2]==='end'?pick[0]+w+3:pick[0]+w/2;
+        labels+='<line x1="'+f(x)+'" y1="'+f(y)+'" x2="'+f(lx)+'" y2="'+f(ly)+'" stroke="#9BDAF3" stroke-opacity=".45" stroke-width="1"/>'; }
+      var tx= pick[2]==='start'?pick[0]:pick[2]==='end'?pick[0]+w:pick[0]+w/2;
+      labels+='<g class="dot" data-id="'+p.id+'" style="cursor:pointer"><text x="'+f(tx)+'" y="'+f(pick[1]+11)+'" text-anchor="'+pick[2]+'" font-size="'+fs+'" font-weight="800" fill="#FFFFFF" font-family="'+F+'">'+esc(nm)+'</text>'+
+        (t2?'<text x="'+f(tx)+'" y="'+f(pick[1]+24)+'" text-anchor="'+pick[2]+'" font-size="11" font-weight="700" fill="'+(ja?col:'#93B6D2')+'" font-family="'+F+'">'+esc(t2)+'</text>':'')+'</g>';
+    });
+    s+='<rect x="'+(C-7)+'" y="'+(C-7)+'" width="14" height="14" rx="3" fill="#FFFFFF"/>'+dots+labels;
+    s+='<text x="'+C+'" y="'+(C+50)+'" text-anchor="middle" font-size="12" font-weight="900" fill="#FFFFFF" font-family="Nunito, sans-serif">Söderhallarna</text>';
+    svg.innerHTML=s;
+  }
+  (function(){
+    var small=$('#radar'), big=$('#radarFull'), modal=$('#radarModal'), btn=$('#radarZoom'), last=null;
+    drawRadar(small,false);
+    function open(){ drawRadar(big,true); modal.hidden=false; document.body.style.overflow='hidden'; last=document.activeElement; $('#radarClose').focus(); }
+    function close(){ modal.hidden=true; document.body.style.overflow=''; if(last&&last.focus) last.focus(); }
+    btn.addEventListener('click',open);
+    $('#radarClose').addEventListener('click',close);
+    modal.addEventListener('click',function(e){ if(e.target===modal) close(); });
+    document.addEventListener('keydown',function(e){ if(e.key==='Escape' && !modal.hidden) close(); });
+    function go(e){var g=e.target.closest('.dot'); if(!g) return; if(!modal.hidden) close(); flash(g.dataset.id);}
+    [small,big].forEach(function(svg){
+      svg.addEventListener('click',go);
+      svg.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();go(e);}});
+    });
+  })();
+
+  /* A few rising bubbles in the band, skipped for reduced motion */
+  (function(){
+    if(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    var h='';
+    for(var i=0;i<14;i++){var sz=4+((i*7)%10); h+='<i style="left:'+((i*37)%100)+'%;width:'+sz+'px;height:'+sz+'px;animation-duration:'+(9+(i*5)%9)+'s;animation-delay:-'+((i*3)%11)+'s"></i>';}
+    $('#bubbles').innerHTML=h;
+  })();
+
+  /* Stats, votes, figures, asked */
+  var ja=P.filter(function(p){return p.status==='ja'}), wait=P.filter(function(p){return p.status==='aterkommer'});
+  var asked=D.tillfragade.length + D.fragas_nu.length + (D.traning_fragade||[]).length;
+  var votes=(D.roster||[]).reduce(function(a,r){return a+r.antal},0);
+  $('#sJa').textContent=ja.length; $('#sWait').textContent=wait.length; $('#sAsked').textContent=asked; $('#sVotes').textContent=votes;
+  var words=['Inga','Ett','Två','Tre','Fyra','Fem','Sex','Sju','Åtta','Nio','Tio','Elva','Tolv'];
+  $('#leadCount').textContent=(words[ja.length]||ja.length)+' har redan sagt ja till rabatt.';
+
+  (function(){
+    var opts=ja.map(function(p){return p.formnamn||p.namn});
+    var counts={}; opts.forEach(function(o){counts[o]=0}); (D.roster||[]).forEach(function(r){var k=r.stalle||r.namn; counts[k]=(counts[k]||0)+r.antal});
+    var rows=Object.keys(counts).map(function(k){return [k,counts[k]]}).sort(function(a,b){return b[1]-a[1]||a[0].localeCompare(b[0],'sv')});
+    var max=Math.max(1,rows.length?rows[0][1]:1);
+    $('#bars').innerHTML=rows.map(function(r,i){var pct=votes?Math.round(r[1]/votes*100):0;return '<div class="bar'+(i===0&&r[1]>0?' lead':'')+'"><span>'+esc(r[0])+'</span><span class="track"><span class="fill" style="display:block;width:'+(r[1]/max*100)+'%"></span></span><span class="n num">'+(votes?pct+' %':'0')+'</span></div>'}).join('');
+    $('#voteMeta').textContent = votes ? (fmtInt(votes)+' röster, räknat '+new Date(D.uppdaterad).toLocaleDateString('sv-SE',{day:'numeric',month:'long'})+'. Nästa räkning på fredag.') : 'Inga röster räknade än. Bli först, ställningen räknas varje fredag.';
+    var R=D.motiveringar||[];
+    $('#reasons').innerHTML = R.length ? R.slice(0,8).map(function(m){return '<div class="reason">”'+esc(typeof m==='string'?m.trim():m.text)+'”'+(typeof m==='string'?'':'<cite>'+esc(m.namn||'Anonym')+(m.stalle?' om '+esc(m.stalle):'')+'</cite>')+'</div>'}).join('') : '<p class="empty" style="margin:0">Motiveringarna dyker upp här. Skriv varför ditt ställe borde vinna.</p>';
+  })();
+
+  (function(){
+    var pcts=ja.map(function(p){return p.rabatt_pct}).filter(Boolean);
+    var avg=Math.round(pcts.reduce(function(a,b){return a+b},0)/pcts.length);
+    var near=ja.filter(function(p){return p.gang_m<=400 && p.typ.indexOf('gym')<0});
+    var best=P.filter(function(p){return p.betyg}).sort(function(a,b){return b.betyg.varde-a.betyg.varde})[0];
+    var most=P.filter(function(p){return p.betyg}).sort(function(a,b){return b.betyg.antal-a.betyg.antal})[0];
+    var F=[
+      [Math.round(D.svar_forsta_dygnet/(D.forsta_rundan_antal||D.tillfragade.length)*100)+' %','av restaurangerna och barerna i första rundan svarade inom ett dygn.'],
+      [avg+' %','i snitt för de ställen som sagt ja. Högst är SATS med minst 30 procent, sedan Hornsgatan och Matboden med 20.'],
+      [near.length+' st','rabattställen för mat och AW ligger inom fem minuters promenad: '+near.map(function(p){return p.namn}).join(', ')+'.'],
+      ['89 kr','för dagens skål på ZAZHA med vår rabatt, mitt på torget. Ordinarie pris är 99 kr.'],
+      [fmtDec(best.betyg.varde),'är högsta betyget bland ställena: '+best.namn+', på '+fmtInt(best.betyg.antal)+' omdömen. Flest omdömen har '+most.namn+' med '+fmtInt(most.betyg.antal)+'.'],
+      ['1908','öppnade Kvarnen, och på 1930-talet kostade en varmrätt med bröd, mjölk och kaffe 60 öre där.']
+    ];
+    /* Spaningen: leaders per category, guest quotes, facts */
+    var KL={bar:'Barer och AW',mat:'Lunch och middag',gym:'Träning',butik:'Butiker'};
+    var cats=['bar','mat','gym','butik'].filter(function(k){return P.some(function(p){return p.kategori===k})});
+    function kv(k){return 'style="--kat:var(--c-'+k+')"'}
+    function row(label,p,val){
+      return p ? '<button type="button" class="lead-row" data-id="'+esc(p.id)+'"><small>'+label+'</small><b>'+esc(p.namn)+'</b><span>'+esc(val)+'</span></button>'
+               : '<div class="lead-row none"><small>'+label+'</small><b>'+esc(val)+'</b></div>';
+    }
+    $('#leaders').innerHTML=cats.map(function(k){
+      var L=P.filter(function(p){return p.kategori===k});
+      var J=L.filter(function(p){return p.status==='ja'});
+      var v=J.map(function(p){return [p,(VOTES[p.formnamn||p.namn]||0)]}).sort(function(a,b){return b[1]-a[1]})[0];
+      var d=J.filter(function(p){return p.rabatt_pct}).sort(function(a,b){return b.rabatt_pct-a.rabatt_pct})[0];
+      var b=L.filter(function(p){return p.betyg}).sort(function(a,c){return c.betyg.varde-a.betyg.varde||c.betyg.antal-a.betyg.antal})[0];
+      var lead=(v&&v[1]?v[0]:(d||b||L[0]));
+      return '<article class="lead-card" '+kv(k)+'><div class="art">'+pattern(lead._i)+motif(lead.motiv)+'<h3>'+KL[k]+'</h3></div><div class="lead-rows">'+
+        row('Flest röster', v&&v[1]?v[0]:null, v&&v[1]? v[1]+(v[1]===1?' röst':' röster') : (J.length?'Ingen röst än. Bli först.':'Inget ja än'))+
+        row('Störst rabatt', d||null, d? '−'+d.rabatt_pct+' %' : 'Inget erbjudande än')+
+        row('Högst betyg', b||null, b? fmtDec(b.betyg.varde)+' av 5' : 'Inga betyg än')+
+        '</div></article>';
+    }).join('');
+    var FA=P.filter(function(p){return p.fakta}), fo=new Date(D.uppdaterad).getDate()%Math.max(1,FA.length), fn=6;
+    function drawFacts(){
+      var show=[]; for(var i=0;i<Math.min(fn,FA.length);i++) show.push(FA[(fo+i)%FA.length]);
+      $('#facts').innerHTML=show.map(function(p){return '<div class="fact-i" '+kv(p.kategori)+'>'+motif(p.motiv)+'<div><b data-id="'+esc(p.id)+'">'+esc(p.namn)+'</b>'+esc(p.fakta)+'</div></div>'}).join('');
+      $('#factMore').textContent = FA.length>fn ? 'Visa fler' : 'Visa andra';
+    }
+    $('#factMore').addEventListener('click',function(){ if(FA.length>6 && fn<FA.length){ fo=(fo+fn)%FA.length; } drawFacts(); });
+    drawFacts();
+    $('#siffror').addEventListener('click',function(e){var t=e.target.closest('[data-id]'); if(t) flash(t.dataset.id);});
+    $('#figures').innerHTML=F.map(function(f){return '<div class="fig"><b class="num">'+esc(f[0])+'</b><p>'+esc(f[1])+'</p></div>'}).join('');
+  })();
+
+  (function(){
+    var L=D.tillfragade.map(function(t){return t}).concat(D.fragas_nu.map(function(n){return {namn:n,status:'vantar'}})).concat((D.traning_fragade||[]).map(function(n){return {namn:n,status:'vantar'}}));
+    var order={ja:0,aterkommer:1,vantar:2}, lab={ja:'Ja',aterkommer:'Återkommer',vantar:'Väntar'};
+    L.sort(function(a,b){return order[a.status]-order[b.status]||a.namn.localeCompare(b.namn,'sv')});
+    $('#asked').innerHTML=L.map(function(t){return '<span class="pill '+t.status+'" title="'+lab[t.status]+'">'+esc(t.namn)+'</span>'}).join('');
+    $('#askedLead').textContent=L.length+' ställen hittills: lunchställen, caféer, barer, butiker'+((D.traning_fragade||[]).length?', och '+D.traning_fragade.length+' gym, yogastudior och andra träningsställen på Söder':'')+'. Plus SATS, som redan lovat minst 30 procent.';
+  })();
+
+  $('#updated').textContent='Senast uppdaterad '+new Date(D.uppdaterad).toLocaleDateString('sv-SE',{day:'numeric',month:'long',year:'numeric'});
+
+  /* AI contact: editable prefilled mail */
+  (function(){
+    var TO='henrik.wirehn@ramboll.com', SUBJ='Förutsättningslöst samtal om AI-stöd';
+    var base='Hej Henrik!\n\nJag såg Stammiskollen och blev nyfiken på hur AI skulle kunna hjälpa oss i våra uppdrag eller i säljet. Kan vi ta ett förutsättningslöst samtal?\n\nDet jag funderar på:\n\n';
+    var t=$('#aiText'), n=$('#aiName'), a=$('#aiMail'), touched=false;
+    function sig(){return 'Hälsningar\n'+(n.value||'[ditt namn]');}
+    function fill(){ if(!touched) t.value=base+sig(); update(); }
+    function update(){ a.href='mailto:'+TO+'?subject='+encodeURIComponent(SUBJ)+'&body='+encodeURIComponent(t.value); }
+    t.addEventListener('input',function(){touched=true; update();});
+    [n].forEach(function(el){el.addEventListener('input',function(){ if(touched){ var i=t.value.lastIndexOf('Hälsningar'); if(i>-1){ t.value=t.value.slice(0,i)+sig(); } } fill(); });});
+    $('#aiForm').addEventListener('submit',function(e){e.preventDefault();});
+    $('#aiCopy').addEventListener('click',function(){
+      var txt='Till: '+TO+'\nÄmne: '+SUBJ+'\n\n'+t.value, b=this;
+      function ok(){b.textContent='Kopierad'; setTimeout(function(){b.textContent='Kopiera texten'},1600);}
+      try{ navigator.clipboard.writeText(txt).then(ok,function(){t.select(); b.textContent='Markerad, kopiera själv';}); }catch(err){ t.select(); b.textContent='Markerad, kopiera själv'; }
+    });
+    fill();
+  })();
+
+  render();
+  if(location.hash && document.getElementById(location.hash.slice(1)) && /^[a-z]+$/.test(location.hash.slice(1)) && P.some(function(p){return p.id===location.hash.slice(1)})) flash(location.hash.slice(1));
+})();
+</script>
+
+</body></html>
